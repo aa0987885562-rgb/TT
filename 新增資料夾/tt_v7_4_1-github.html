@@ -1,0 +1,2868 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>回憶 — 回憶的書櫃 v7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* 日系獨立雜誌／編輯風（Editorial / Zine）配色 */
+      --bg-dark: #f7f5f0;
+      --card-bg: #ffffff;
+      --ink: #222220;
+      --muted: #76746e;
+      --border-strong: #222220;
+      --accent-amber: #a8422d; /* 印泥朱紅點綴 */
+      --wood-dark: #3b2d23;
+      --wood-mid: #4a392c;
+      --wood-light: #66503f;
+      --wood-bevel: #7c624e;
+      --sofa-red: #a8422d;
+      --sofa-red-dark: #7d2d1d;
+      --sofa-red-light: #c2553f;
+      --shadow: 0 4px 20px rgba(34, 34, 32, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background:
+        linear-gradient(to right, rgba(34, 34, 32, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 34, 32, 0.03) 1px, transparent 1px),
+        var(--bg-dark);
+      background-size: 32px 32px;
+      color: var(--ink);
+      line-height: 1.75;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* 深夜黑金館藏風格 */
+    body.theme-noir {
+      --bg-dark: #14110f;
+      --card-bg: rgba(31, 26, 22, 0.96);
+      --ink: #f5ede0;
+      --muted: #b6a692;
+      --border-strong: #c98a2e;
+      background:
+        radial-gradient(#2d251e 0.75px, transparent 0.75px),
+        var(--bg-dark);
+      background-size: 22px 22px;
+    }
+    body.theme-noir .topbar,
+    body.theme-noir .hero-banner,
+    body.theme-noir .control-bar,
+    body.theme-noir .card-box,
+    body.theme-noir .book3d-card,
+    body.theme-noir .vinyl-modal-card,
+    body.theme-noir .audit-card,
+    body.theme-noir .reader-bar,
+    body.theme-noir .spread,
+    body.theme-noir .wheel-modal,
+    body.theme-noir .toast,
+    body.theme-noir .btn,
+    body.theme-noir .chip,
+    body.theme-noir .wheel-btn {
+      background: #1f1a16;
+      color: #f5ede0;
+      border-color: #4a3b2c;
+    }
+    body.theme-noir .hero-banner {
+      background: linear-gradient(180deg, rgba(24, 20, 16, 0.88) 0%, rgba(31, 26, 22, 0.96) 100%);
+    }
+    body.theme-noir .self-intro-box,
+    body.theme-noir input[type="search"],
+    body.theme-noir select.sub-select,
+    body.theme-noir textarea.note-area,
+    body.theme-noir .mp3-deck,
+    body.theme-noir .player-controls,
+    body.theme-noir .sleeve-panel,
+    body.theme-noir .info-box,
+    body.theme-noir .audit-list,
+    body.theme-noir .bcard {
+      background: #171310;
+      color: #f5ede0;
+      border-color: #4a3b2c;
+    }
+    body.theme-noir .btn.primary,
+    body.theme-noir .chip.active,
+    body.theme-noir .wheel-btn-gold {
+      background: #c98a2e;
+      color: #18120c;
+      border-color: #e3b35c;
+    }
+    body.theme-noir .brand-dot,
+    body.theme-noir .section-head,
+    body.theme-noir .tt-mark,
+    body.theme-noir .bio-link,
+    body.theme-noir .bcard-title {
+      color: #f5ede0;
+    }
+
+    h1, h2, h3, .wheel-modal h3 {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #222220;
+      color: var(--ink);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .brand-dot::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 0;
+      background: var(--accent-amber);
+    }
+
+    .btn, .chip {
+      border: 1px solid #222220;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 2px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover, .chip:hover {
+      background: #ece9e1;
+      transform: none;
+    }
+    .btn.primary {
+      background: #222220;
+      color: #f7f5f0;
+      border-color: #222220;
+    }
+    .btn.primary:hover {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #fff;
+    }
+    .btn.dark {
+      background: transparent;
+      color: var(--ink);
+      border-color: #bab6ad;
+    }
+    .chip.active {
+      background: #222220;
+      color: #f7f5f0;
+      border-color: #222220;
+    }
+
+    /* Upper Hero Section — 雜誌內頁排版 */
+    .hero-banner {
+      position: relative;
+      padding: 44px 24px 52px;
+      background: var(--bg-dark);
+      overflow: hidden;
+      border-bottom: 1px solid #222220;
+    }
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-pixel-tree {
+      position: absolute;
+      right: 5%;
+      bottom: 0;
+      width: 220px;
+      height: 200px;
+      pointer-events: none;
+      opacity: 0.18;
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .card-box {
+      background: #ffffff;
+      border: 1px solid #222220;
+      border-radius: 2px;
+      padding: 24px 28px;
+      box-shadow: 6px 6px 0 rgba(34, 34, 32, 0.08);
+    }
+    .tt-mark {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 52px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+    .bio-link {
+      color: var(--accent-amber);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-amber);
+      padding-bottom: 2px;
+    }
+    .intro-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid #dcd9d0;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .self-intro-box {
+      width: 100%;
+      min-height: 118px;
+      border: 1px dashed #c8c4ba;
+      border-radius: 2px;
+      padding: 14px 16px;
+      background: #fcfbf8;
+      color: var(--ink);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 15px;
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      resize: vertical;
+    }
+    .self-intro-box:focus {
+      outline: none;
+      border-style: solid;
+      border-color: #222220;
+    }
+
+    /* Controls Bar */
+    .room-section {
+      padding: 36px 24px 88px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #dcd9d0;
+      color: var(--ink);
+    }
+    .section-head h1 {
+      margin: 4px 0 0;
+      font-size: clamp(24px, 3.4vw, 32px);
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+
+    .control-bar {
+      background: #ffffff;
+      border: 1px solid #222220;
+      border-radius: 2px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: none;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .seg {
+      display: inline-flex;
+      background: #f2f0ea;
+      border: 1px solid #222220;
+      border-radius: 2px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 0;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: #222220;
+      color: #ffffff;
+    }
+    input[type="search"], select.sub-select {
+      padding: 8px 12px;
+      border-radius: 2px;
+      border: 1px solid #bab6ad;
+      background: #fcfbf8;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    input[type="search"] { flex: 1; min-width: 220px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Cozy Room Stage */
+    .room-stage {
+      position: relative;
+      border: 2px solid #222220;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #e2dfd7;
+      box-shadow: 8px 8px 0 rgba(34, 34, 32, 0.08);
+      min-height: 620px;
+    }
+    .room-stage.lights-off .warm-overlay {
+      opacity: 0.75;
+      background: radial-gradient(circle at 22% 55%, rgba(16, 20, 38, 0.35) 0%, rgba(10, 12, 24, 0.78) 80%);
+    }
+    .warm-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      background: radial-gradient(circle at 16% 62%, rgba(255, 210, 120, 0.16) 0%, rgba(255, 180, 90, 0.04) 45%, rgba(30, 22, 16, 0.06) 100%);
+      transition: background 0.35s ease, opacity 0.35s ease;
+    }
+
+    /* Back Wall + Panoramic High-Rise Window */
+    .wall-area {
+      position: relative;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 2px, transparent 2px, transparent 48px),
+        linear-gradient(180deg, #e5ddd0 0%, #d4cab9 100%);
+      padding: 20px 24px 0;
+      border-bottom: 8px solid #8a7965;
+    }
+    .panoramic-window {
+      position: relative;
+      height: 162px;
+      border: 6px solid #2b2621;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.45);
+    }
+    .window-mullion {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: #2b2621;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .window-sill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: #3d342c;
+      border-top: 2px solid #6e5b49;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Floor & Room Furniture Layout */
+    .room-interior {
+      position: relative;
+      background:
+        repeating-linear-gradient(90deg, #5a4230 0px, #5a4230 60px, #4f3929 60px, #4f3929 62px),
+        linear-gradient(180deg, #634833 0%, #463223 100%);
+      padding: 18px 18px 28px;
+      display: grid;
+      grid-template-columns: 270px 1fr 220px;
+      gap: 16px;
+      align-items: end;
+      min-height: 450px;
+    }
+    .floor-rug {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: min(860px, 88%);
+      height: 22px;
+      background: repeating-linear-gradient(90deg, #6e3b2e 0px, #6e3b2e 18px, #854938 18px, #854938 36px);
+      border: 2px solid #381d16;
+      border-radius: 6px;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .item-tag {
+      display: inline-block;
+      background: #fffdf8;
+      color: #2c241e;
+      border: 1.5px solid #222220;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+      pointer-events: none;
+    }
+    .clickable-prop {
+      position: relative;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.14s ease;
+    }
+    .clickable-prop:hover { transform: translateY(-3px); }
+
+    .left-zone {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 14px;
+      padding-bottom: 6px;
+      z-index: 2;
+    }
+    .props-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 8px;
+    }
+    .sofa-row {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .pixel-sofa {
+      width: 176px;
+      height: 82px;
+      position: relative;
+    }
+    .sofa-back {
+      position: absolute;
+      top: 0;
+      left: 10px;
+      right: 10px;
+      height: 44px;
+      background: var(--sofa-red);
+      border: 3px solid #4a0e0e;
+      border-radius: 8px 8px 0 0;
+      box-shadow: inset 0 6px 0 var(--sofa-red-light), inset 0 -4px 0 var(--sofa-red-dark);
+    }
+    .sofa-arm-l, .sofa-arm-r {
+      position: absolute;
+      bottom: 10px;
+      width: 22px;
+      height: 48px;
+      background: var(--sofa-red-dark);
+      border: 3px solid #4a0e0e;
+      border-radius: 6px;
+    }
+    .sofa-arm-l { left: 0; }
+    .sofa-arm-r { right: 0; }
+    .sofa-seat {
+      position: absolute;
+      bottom: 10px;
+      left: 16px;
+      right: 16px;
+      height: 28px;
+      background: var(--sofa-red-light);
+      border: 3px solid #4a0e0e;
+      box-shadow: inset 0 -6px 0 var(--sofa-red);
+    }
+    .sofa-leg-l, .sofa-leg-r {
+      position: absolute;
+      bottom: 0;
+      width: 10px;
+      height: 12px;
+      background: #2b1a0e;
+    }
+    .sofa-leg-l { left: 16px; }
+    .sofa-leg-r { right: 16px; }
+
+    .tea-table {
+      width: 74px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tea-top {
+      width: 70px;
+      height: 10px;
+      background: #7c5234;
+      border: 2px solid #2b1a0e;
+      border-radius: 3px;
+    }
+    .tea-legs {
+      width: 56px;
+      height: 32px;
+      border-left: 5px solid #4a2f1d;
+      border-right: 5px solid #4a2f1d;
+    }
+
+    .tv-char {
+      position: absolute;
+      left: 56px;
+      bottom: 32px;
+      z-index: 10;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 2.2s ease-in-out;
+    }
+    .tv-char.walking { transform: translateX(135px) translateY(10px); }
+    .tv-bubble {
+      background: #fff;
+      color: #181410;
+      border: 2px solid #181410;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 3px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .tv-bubble.show { opacity: 1; }
+
+    .center-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    .shelf-top-decor {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      padding: 0 28px 4px;
+    }
+    .bookshelf-frame {
+      position: relative;
+      width: 100%;
+      background: var(--wood-dark);
+      border: 8px solid #2a180d;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 4px var(--wood-light), 0 18px 32px rgba(0, 0, 0, 0.35);
+      padding: 14px;
+    }
+    .shelf-flank {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      width: 100%;
+    }
+    .books-grid-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          #2c1b10 0px,
+          #2c1b10 142px,
+          #5c3a22 142px,
+          #754b2d 150px,
+          #3b2416 150px,
+          #3b2416 158px
+        );
+      padding: 10px 8px 18px;
+      border-radius: 4px;
+      max-height: 490px;
+      overflow-y: auto;
+    }
+    .spine {
+      width: 34px;
+      height: 132px;
+      border: 1.5px solid rgba(0,0,0,0.45);
+      border-radius: 4px 5px 5px 4px;
+      padding: 6px 2px;
+      color: #f9f5eb;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+      align-items: center;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 11px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      box-shadow: inset -3px 0 6px rgba(0,0,0,0.28), inset 2px 0 3px rgba(255,255,255,0.14);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .spine span {
+      max-height: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .spine:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 8px 14px rgba(0,0,0,0.45), inset 0 0 0 1px #ffd670;
+    }
+    .spine.missing-img {
+      outline: 1.5px dashed rgba(245, 185, 66, 0.55);
+      outline-offset: -2px;
+    }
+    .grid-view-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+    .bcard {
+      background: #ffffff;
+      border: 1px solid #222220;
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .bthumb {
+      aspect-ratio: 4 / 3;
+      background: #2f261f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11px;
+      color: #cfc6b8;
+      text-align: center;
+      padding: 6px;
+    }
+    .bthumb img { width: 100%; height: 100%; object-fit: cover; }
+    .bcard-body { padding: 8px 10px; }
+    .bcard-title { font-weight: 700; font-size: 13px; color: var(--ink); }
+    .bcard-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .right-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 6px;
+      z-index: 2;
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 22, 17, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal.open { display: flex; }
+
+    .vinyl-modal-card {
+      max-width: 860px;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #222220;
+      border-radius: 2px;
+      padding: 22px;
+      color: var(--ink);
+      box-shadow: 8px 8px 0 rgba(34,34,32,0.18);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .vinyl-layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .vinyl-disc {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #181818 0px, #181818 4px, #242424 5px, #111 6px);
+      border: 4px solid #222220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinDisc 9s linear infinite;
+    }
+    .vinyl-disc.paused { animation-play-state: paused; }
+    .vinyl-label {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffd670 0%, #c98a2e 100%);
+      border: 3px solid #222220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #222220;
+    }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mp3-deck {
+      margin-top: 14px;
+      background: #f7f5f0;
+      border: 1px solid #222220;
+      border-radius: 2px;
+      padding: 12px 14px;
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .progress-row input[type="range"] { flex: 1; accent-color: #222220; cursor: pointer; }
+    .playlist-box {
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .track-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 2px;
+      background: #ffffff;
+      border: 1px solid #dcd9d0;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .track-item.active {
+      border-color: #222220;
+      background: #ece9e1;
+      font-weight: 700;
+    }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      background: #f7f5f0;
+      border: 1px solid #dcd9d0;
+      border-radius: 2px;
+      padding: 10px 12px;
+    }
+    .sleeve-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background: #f7f5f0;
+      border: 1px dashed #222220;
+      border-radius: 2px;
+    }
+    .sleeve-panel.open { display: block; }
+
+    .audit-card {
+      max-width: 820px;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #222220;
+      border-radius: 2px;
+      padding: 22px;
+      color: var(--ink);
+      box-shadow: 8px 8px 0 rgba(34,34,32,0.18);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .audit-list {
+      overflow-y: auto;
+      border: 1px solid #dcd9d0;
+      border-radius: 2px;
+      background: #fcfbf8;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .audit-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #dcd9d0;
+    }
+    .audit-row:last-child { border-bottom: 0; }
+
+    /* 強化後的 3D 實體精裝書 */
+    .book3d-card {
+      max-width: 680px;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #222220;
+      border-radius: 2px;
+      padding: 22px;
+      color: var(--ink);
+      text-align: center;
+      box-shadow: 8px 8px 0 rgba(34,34,32,0.18);
+    }
+    .scene-3d {
+      width: 260px;
+      height: 340px;
+      margin: 24px auto 14px;
+      perspective: 1250px;
+      cursor: grab;
+      user-select: none;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scene-3d:active { cursor: grabbing; }
+    .scene-3d::after {
+      content: "";
+      position: absolute;
+      bottom: -16px;
+      width: 190px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(34, 34, 32, 0.28) 0%, transparent 72%);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+    .book-3d {
+      width: 236px;
+      height: 316px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+    }
+    .book-3d.dragging { transition: none; }
+    .bface {
+      position: absolute;
+      inset: 0;
+      border-radius: 2px 8px 8px 2px;
+      backface-visibility: hidden;
+      border: 2px solid rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 18px;
+      color: #faf5ea;
+      overflow: hidden;
+    }
+    .bface.front {
+      transform: translateZ(22px);
+      box-shadow: inset 12px 0 18px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,224,150,0.22);
+    }
+    .bface.front::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 16px;
+      width: 2px;
+      background: rgba(255, 224, 150, 0.25);
+    }
+    .bface.back {
+      transform: rotateY(180deg) translateZ(22px);
+      filter: brightness(0.84);
+      border-radius: 8px 2px 2px 8px;
+    }
+    .bface.spine {
+      width: 44px;
+      height: 316px;
+      left: -22px;
+      top: 0;
+      transform: rotateY(-90deg);
+      border-radius: 2px;
+      padding: 16px 4px;
+      writing-mode: vertical-rl;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      filter: brightness(0.76);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.45);
+    }
+    .bface.pages {
+      width: 40px;
+      height: 304px;
+      top: 6px;
+      right: -20px;
+      left: auto;
+      transform: rotateY(90deg);
+      border-radius: 0 2px 2px 0;
+      padding: 0;
+      background: repeating-linear-gradient(90deg, #f6f1e6 0px, #f6f1e6 2px, #d6ccb8 3px);
+      border-color: #9e9484;
+      box-shadow: inset 0 0 10px rgba(44,36,30,0.28);
+    }
+    .bface.cap-top, .bface.cap-bottom {
+      width: 236px;
+      height: 44px;
+      left: 0;
+      padding: 0;
+      border-radius: 2px;
+      background: repeating-linear-gradient(0deg, #efe8d8 0px, #efe8d8 2px, #cfc3ad 3px);
+      border-color: #5c432b;
+    }
+    .bface.cap-top { top: -22px; transform: rotateX(90deg); }
+    .bface.cap-bottom { bottom: -22px; top: auto; transform: rotateX(-90deg); }
+
+    .reader-card {
+      max-width: 1120px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .reader-bar {
+      background: #ffffff;
+      border: 1px solid #222220;
+      border-radius: 2px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #ffffff;
+      border: 2px solid #222220;
+      border-radius: 2px;
+      overflow: hidden;
+      min-height: 460px;
+      box-shadow: 8px 8px 0 rgba(34,34,32,0.18);
+    }
+    .page {
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid #dcd9d0;
+    }
+    .page:last-child { border-right: 0; }
+    .page-head, .page-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid #dcd9d0;
+      padding-bottom: 6px;
+    }
+    .page-foot { border-bottom: 0; border-top: 1px solid #dcd9d0; padding-top: 6px; }
+    .cover-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f2f0ea;
+      border-radius: 2px;
+      margin: 12px 0;
+      overflow: hidden;
+      min-height: 240px;
+    }
+    .cover-box img { width: 100%; height: 100%; object-fit: contain; }
+    .info-box {
+      background: #f7f5f0;
+      border: 1px solid #dcd9d0;
+      border-radius: 2px;
+      padding: 12px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    textarea.note-area {
+      width: 100%;
+      min-height: 140px;
+      border: 1px solid #bab6ad;
+      border-radius: 2px;
+      padding: 10px;
+      background: #fcfbf8;
+      color: var(--ink);
+      font-family: inherit;
+      resize: vertical;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 64px;
+      z-index: 90;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #222220;
+      border-radius: 2px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 4px 4px 0 rgba(34,34,32,0.12);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .wheel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 22, 17, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .wheel-overlay.open { display: flex; }
+    .wheel-modal {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border: 2px solid #222220;
+      border-radius: 2px;
+      padding: 22px;
+      color: var(--ink);
+      text-align: center;
+      box-shadow: 8px 8px 0 rgba(34, 34, 32, 0.2);
+      position: relative;
+    }
+    .wheel-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #f2f0ea;
+      color: var(--ink);
+      border: 1px solid #222220;
+      border-radius: 2px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .wheel-stage {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: 14px auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-pointer {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 13px solid transparent;
+      border-bottom: 13px solid transparent;
+      border-right: 24px solid var(--accent-amber);
+      z-index: 10;
+    }
+    #ttWheelCanvas {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 4px solid #222220;
+      background: #f7f5f0;
+    }
+    .wheel-spin-btn {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      background: #222220;
+      color: #f7f5f0;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .wheel-spin-btn:hover { background: var(--accent-amber); }
+    .wheel-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .wheel-btn {
+      padding: 8px 14px;
+      border-radius: 2px;
+      border: 1px solid #222220;
+      background: #f2f0ea;
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wheel-btn-gold {
+      background: #222220;
+      color: #f7f5f0;
+      border-color: #222220;
+    }
+
+    /* White Chat Bubble */
+    #roomBubblePopup {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, calc(-100% - 14px)) scale(0.95);
+      background: #ffffff;
+      color: #222220;
+      border: 2px solid #222220;
+      border-radius: 2px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: min(76vw, 290px);
+      box-shadow: 4px 4px 0 rgba(34, 34, 32, 0.14);
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #roomBubblePopup::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -9px;
+      transform: translateX(-50%);
+      border-width: 9px 8px 0 8px;
+      border-style: solid;
+      border-color: #222220 transparent transparent transparent;
+    }
+    #roomBubblePopup::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      transform: translateX(-50%);
+      border-width: 7px 6px 0 6px;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+      z-index: 1;
+    }
+
+    #roomSfxControls {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 99998;
+    }
+
+    @media (max-width: 1024px) {
+      .room-interior { grid-template-columns: 1fr; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .vinyl-layout { grid-template-columns: 1fr; justify-items: center; }
+      .spread { grid-template-columns: 1fr; }
+      .page { border-right: 0; border-bottom: 1px solid #dcd9d0; }
+    }
+  
+    /* 分頁導覽與新手教學 */
+    .tab-nav {
+      display: inline-flex;
+      gap: 4px;
+      background: #f2f0ea;
+      border: 1px solid #222220;
+      border-radius: 2px;
+      padding: 2px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #222220;
+      color: #f7f5f0;
+    }
+    body.theme-noir .tab-nav {
+      background: #171310;
+      border-color: #4a3b2c;
+    }
+    body.theme-noir .tab-btn.active {
+      background: #c98a2e;
+      color: #18120c;
+    }
+    .tutorial-section {
+      padding: 36px 24px 88px;
+    }
+    .tutorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .tutorial-card {
+      background: var(--card-bg);
+      border: 1px solid #222220;
+      border-radius: 2px;
+      padding: 20px;
+      box-shadow: 5px 5px 0 rgba(34, 34, 32, 0.08);
+    }
+    .tutorial-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--accent-amber);
+    }
+    .tutorial-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    .tutorial-card li { margin-bottom: 6px; }
+
+    /* TT 角色可拖曳 */
+    .tv-char {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transition: none;
+    }
+    .tv-char.auto-walk {
+      transition: transform 2.2s ease-in-out;
+    }
+    .tv-char.auto-walk.walking {
+      transform: translate(135px, 10px);
+    }
+    .tv-char.dragging {
+      cursor: grabbing;
+      z-index: 30;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-dot">回憶 — 回憶的書櫃</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <div class="tab-nav" role="tablist" aria-label="主分頁">
+          <button type="button" class="tab-btn active" data-tab="room" role="tab" aria-selected="true">🏠 回憶的書櫃</button>
+          <button type="button" class="tab-btn" data-tab="guide" role="tab" aria-selected="false">📖 新手教學</button>
+        </div>
+        <button class="btn dark" id="themeToggleBtn">🎨 風格：日系雜誌</button>
+        <button class="btn dark" id="topLampBtn">💡 檯燈：開</button>
+        <button class="btn dark" id="topMusicBtn">🎵 留聲機</button>
+        <button class="btn dark" id="exportNotesBtn">📝 匯出全部筆記</button>
+        <a class="btn primary" href="#roomSection">前往書櫃房間 ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="roomSection" class="room-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">ARCHIVE CATALOGUE · 449 VOLUMES</div>
+          <h1>回憶 — 回憶的書櫃</h1>
+        </div>
+        <button class="btn primary" id="randomBtn">✦ 隨機抽一本書</button>
+      </div>
+
+      <div class="room-stage" id="roomStage">
+        <div class="warm-overlay"></div>
+
+        <div class="wall-area">
+          <div class="panoramic-window" id="panoramicWindow" data-item="高樓窗景" title="點擊切換白天 / 黑夜窗景">
+            <canvas id="windowSceneCanvas" width="1120" height="162" style="position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;"></canvas>
+            <div class="window-mullion" style="left:25%"></div>
+            <div class="window-mullion" style="left:50%"></div>
+            <div class="window-mullion" style="left:75%"></div>
+            <div class="window-sill"></div>
+            <span class="item-tag" style="position:relative;top:10px;left:12px;z-index:3;">高樓窗景</span>
+          </div>
+        </div>
+
+        <div class="room-interior">
+          <div class="floor-rug"></div>
+
+          <div class="left-zone">
+            <div class="props-top-row">
+              <div class="clickable-prop" id="lampProp" title="開關檯燈">
+                <span class="item-tag">檯燈</span>
+                <svg width="46" height="62" viewBox="0 0 24 32" shape-rendering="crispEdges">
+                  <rect x="6" y="3" width="12" height="9" fill="#ffe184" id="lampShadeSvg" />
+                  <rect x="5" y="12" width="14" height="2" fill="#b8892a" />
+                  <rect x="11" y="14" width="2" height="14" fill="#3a2a1d" />
+                  <rect x="7" y="28" width="10" height="3" fill="#2b1e14" />
+                </svg>
+              </div>
+
+              <div class="clickable-prop" id="gramoProp" title="點擊開啟留聲機播放音樂">
+                <span class="item-tag">留聲機</span>
+                <svg width="56" height="62" viewBox="0 0 28 32" shape-rendering="crispEdges">
+                  <rect x="12" y="2" width="12" height="10" fill="#e5b044" />
+                  <rect x="10" y="6" width="4" height="12" fill="#b88424" />
+                  <rect x="3" y="18" width="20" height="4" fill="#1b1a17" />
+                  <rect x="2" y="22" width="22" height="8" fill="#59361f" />
+                  <rect x="1" y="30" width="24" height="2" fill="#2b1a0e" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="sofa-row">
+              <div class="tv-char" id="tvChar" title="點擊跟 TT 打招呼">
+                <div class="tv-bubble" id="tvBubble">SUP!</div>
+                <svg width="50" height="68" viewBox="0 0 24 34" shape-rendering="crispEdges">
+                  <rect x="7" y="1" width="2" height="3" fill="#ffd646" />
+                  <rect x="11" y="0" width="2" height="4" fill="#ffd646" />
+                  <rect x="15" y="1" width="2" height="3" fill="#ffd646" />
+                  <rect x="7" y="4" width="10" height="2" fill="#ffd646" />
+                  <rect x="2" y="8" width="2" height="6" fill="#2b2621" />
+                  <rect x="20" y="8" width="2" height="6" fill="#2b2621" />
+                  <rect x="4" y="6" width="16" height="11" fill="#1e1c1a" />
+                  <rect x="6" y="8" width="12" height="7" fill="#eef4f7" />
+                  <rect x="8" y="10" width="2" height="2" fill="#1e1c1a" />
+                  <rect x="14" y="10" width="2" height="2" fill="#1e1c1a" />
+                  <rect x="10" y="13" width="4" height="1" fill="#d97b29" />
+                  <rect x="6" y="17" width="12" height="11" fill="#292624" />
+                  <rect x="10" y="17" width="4" height="9" fill="#efe9dc" />
+                  <rect x="14" y="21" width="7" height="5" fill="#7c3f2a" />
+                  <rect x="7" y="28" width="4" height="6" fill="#1b1815" />
+                  <rect x="13" y="28" width="4" height="6" fill="#1b1815" />
+                </svg>
+                <span class="item-tag" style="margin-top:2px">TT角色</span>
+              </div>
+
+              <div class="clickable-prop" id="sofaProp" data-item="沙發">
+                <div class="pixel-sofa">
+                  <div class="sofa-back"></div>
+                  <div class="sofa-arm-l"></div>
+                  <div class="sofa-arm-r"></div>
+                  <div class="sofa-seat"></div>
+                  <div class="sofa-leg-l"></div>
+                  <div class="sofa-leg-r"></div>
+                </div>
+                <span class="item-tag">紅沙發</span>
+              </div>
+
+              <div class="clickable-prop tea-table" id="teaProp" data-item="下午茶">
+                <svg width="52" height="26" viewBox="0 0 26 14" shape-rendering="crispEdges">
+                  <rect x="4" y="6" width="8" height="7" fill="#f5efe6" />
+                  <rect x="2" y="8" width="2" height="3" fill="#d4c9b8" />
+                  <rect x="16" y="8" width="7" height="5" fill="#f0b6c2" />
+                  <rect x="17" y="6" width="5" height="2" fill="#fff6eb" />
+                </svg>
+                <div class="tea-top"></div>
+                <div class="tea-legs"></div>
+                <span class="item-tag">下午茶</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="center-zone">
+            <div class="shelf-top-decor">
+              <div class="clickable-prop" id="plantProp" data-item="盆栽">
+                <span class="item-tag">盆栽</span>
+                <svg width="34" height="36" viewBox="0 0 18 18" shape-rendering="crispEdges">
+                  <rect x="5" y="11" width="8" height="7" fill="#b5653b" />
+                  <rect x="4" y="9" width="10" height="2" fill="#cc774a" />
+                  <rect x="6" y="3" width="6" height="6" fill="#468247" />
+                  <rect x="3" y="5" width="4" height="4" fill="#5aa15b" />
+                </svg>
+              </div>
+              <span class="item-tag">回憶的書櫃（共 449 冊）</span>
+              <div class="clickable-prop" id="globeProp" title="點擊隨機抽一本童年回憶">
+                <span class="item-tag">地球儀</span>
+                <svg width="36" height="40" viewBox="0 0 18 20" shape-rendering="crispEdges">
+                  <rect x="5" y="2" width="8" height="8" fill="#3a86b5" />
+                  <rect x="7" y="3" width="3" height="3" fill="#63b558" />
+                  <rect x="9" y="6" width="3" height="2" fill="#63b558" />
+                  <rect x="4" y="11" width="10" height="2" fill="#c79538" />
+                  <rect x="8" y="13" width="2" height="5" fill="#7c5234" />
+                  <rect x="5" y="18" width="8" height="2" fill="#4a2f1d" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="shelf-flank">
+              <div class="clickable-prop" id="vaseLeftProp" data-item="花瓶">
+                <svg width="28" height="58" viewBox="0 0 14 28" shape-rendering="crispEdges">
+                  <rect x="6" y="2" width="2" height="8" fill="#e86f7c" />
+                  <rect x="3" y="4" width="3" height="3" fill="#ffd166" />
+                  <rect x="8" y="4" width="3" height="3" fill="#fff" />
+                  <rect x="4" y="12" width="6" height="14" fill="#d9cfc1" />
+                  <rect x="3" y="16" width="8" height="7" fill="#c9baa6" />
+                </svg>
+                <span class="item-tag">花瓶</span>
+              </div>
+
+              <div class="bookshelf-frame">
+                <div id="shelfView" class="books-grid-shelf"></div>
+                <div id="gridView" class="grid-view-wrap" style="display:none"></div>
+              </div>
+
+              <div class="clickable-prop" id="vaseRightProp" data-item="花瓶">
+                <svg width="28" height="58" viewBox="0 0 14 28" shape-rendering="crispEdges">
+                  <rect x="6" y="2" width="2" height="8" fill="#7ec8e3" />
+                  <rect x="3" y="5" width="3" height="3" fill="#fff" />
+                  <rect x="8" y="3" width="3" height="3" fill="#ffd166" />
+                  <rect x="4" y="12" width="6" height="14" fill="#d9cfc1" />
+                  <rect x="3" y="16" width="8" height="7" fill="#c9baa6" />
+                </svg>
+                <span class="item-tag">花瓶</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-zone">
+            <div class="clickable-prop" id="deskProp" title="切換圖文卡片牆 / 書櫃">
+              <span class="item-tag">電腦桌</span>
+              <svg width="160" height="118" viewBox="0 0 80 60" shape-rendering="crispEdges">
+                <rect x="18" y="6" width="44" height="26" fill="#181c24" />
+                <rect x="21" y="9" width="38" height="20" fill="#2d4c73" />
+                <rect x="24" y="13" width="20" height="3" fill="#ffd670" />
+                <rect x="24" y="19" width="30" height="3" fill="#7ce8a6" />
+                <rect x="36" y="32" width="8" height="6" fill="#2b2621" />
+                <rect x="4" y="38" width="72" height="6" fill="#7c5234" />
+                <rect x="6" y="44" width="6" height="16" fill="#4a2f1d" />
+                <rect x="56" y="44" width="18" height="16" fill="#3b2416" />
+                <rect x="64" y="30" width="7" height="8" fill="#f5efe6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="control-bar">
+        <div class="control-row">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div class="seg" id="viewSeg">
+              <button data-view="shelf" class="active">書櫃書脊</button>
+              <button data-view="grid">圖文卡片牆</button>
+            </div>
+            <button class="btn dark" id="pickDirBtn" style="font-size:12px">📁 連結本機「網站」圖片資料夾</button>
+            <button class="btn dark" id="auditBtn" style="font-size:12px">🔍 未配對清單 (<span id="unmatchedCount">449</span>)</button>
+            <input type="file" id="fallbackDirInput" webkitdirectory directory multiple hidden />
+          </div>
+          <span id="matchStatus" style="font-size:12px;color:var(--muted)">預設優先載入 GitHub 圖片（免選資料夾，離線備援 ./images/）</span>
+        </div>
+        <div class="control-row">
+          <input type="search" id="searchInput" placeholder="搜尋書名、子標籤或網址（例如 Ben 10、Minecraft、阿神）..." />
+          <select id="subFilter" class="sub-select" aria-label="子標籤篩選">
+            <option value="全部">全部子標籤</option>
+          </select>
+        </div>
+        <div class="filters" id="categoryFilters"></div>
+      </div>
+
+      <div class="meta-row">
+        <span id="countText">顯示 449 / 449 筆紀錄</span>
+        <span>點擊書本會先拿起展示 3D 封面，拖曳可 360° 旋轉</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero-banner">
+    <img id="heroBgImg" class="hero-bg-img" alt="" style="display:none" />
+    <svg class="hero-pixel-tree" viewBox="0 0 120 110" shape-rendering="crispEdges">
+      <rect x="44" y="64" width="16" height="46" fill="#2b1e16" />
+      <rect x="20" y="34" width="64" height="32" fill="#2f3b1e" />
+      <rect x="28" y="18" width="48" height="20" fill="#465429" />
+      <rect x="36" y="10" width="32" height="12" fill="#687336" />
+    </svg>
+
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="card-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+          <div>
+            <div class="tt-mark">TT</div>
+            <div style="margin-top:8px">
+              <a class="bio-link" href="https://bio.yingnuke.win/tt" target="_blank" rel="noopener noreferrer">https://bio.yingnuke.win/tt ↗</a>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--muted)">
+            收錄完整 <strong>449 筆</strong> 童年回憶：遊戲 (157)、卡通動漫 (170)、實況主與創作者 (84)、音樂 (24)、SCP系列 (13)、迷因 (1)。
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <label class="btn dark" style="font-size:12px;padding:5px 10px">
+              🖼️ 替換上方桌布
+              <input type="file" id="bgUploadInput" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="intro-head">
+            <span>自我介紹 · ABOUT</span>
+            <span id="introSavedBadge">已自動儲存</span>
+          </div>
+          <textarea id="selfIntroInput" class="self-intro-box">我是 TT。
+把小時候常玩的遊戲、下課會追的卡通、還有以前每天看的實況主都整理在這個房間裡，想找的時候翻一下比較方便。有空的話也可以點書本看看封面，或是轉一下轉盤看會抽到哪一個。</textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tutorialSection" class="tutorial-section" style="display:none">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">USER GUIDE · ONBOARDING</div>
+          <h1>新手教學 — 每個功能可以幹嘛</h1>
+        </div>
+        <button class="btn primary" id="backToRoomBtn">← 回到回憶的書櫃</button>
+      </div>
+
+      <div class="tutorial-grid">
+        <div class="tutorial-card">
+          <h3>📚 回憶的書櫃（書脊 & 卡片牆）</h3>
+          <ul>
+            <li><strong>分類與搜尋</strong>：可用上方分類按鈕、子標籤下拉選單或搜尋框快速找書。</li>
+            <li><strong>3D 預覽</strong>：點任一本書會先拿起 3D 精裝書，按住拖曳可 360° 旋轉，也能切正面／書脊／書背／俯視。</li>
+            <li><strong>翻頁與筆記</strong>：點「翻開書本閱讀」看封面、資料與同類推薦，第 3 頁可寫筆記並單本匯出 <code>.md</code>。</li>
+          </ul>
+        </div>
+
+        <div class="tutorial-card">
+          <h3>🕹️ TT 角色拖曳與房間互動</h3>
+          <ul>
+            <li><strong>拉來拉去</strong>：TT 角色支援滑鼠與觸控拖曳，可直接拉到房間不同位置；拖曳結束不會誤觸打招呼。</li>
+            <li><strong>打招呼</strong>：直接點一下 TT 角色會跳出對話泡泡；右下角「重置角色位置」可一鍵歸位。</li>
+            <li><strong>場景物件</strong>：點「高樓窗景」或右下角按鈕切白天／黑夜；點「檯燈」開關燈光；點「地球儀」或「隨機抽一本書」開轉盤；點「電腦桌」切書脊／卡片牆。</li>
+          </ul>
+        </div>
+
+        <div class="tutorial-card">
+          <h3>🎵 留聲機（YouTube + 離線 MP3）</h3>
+          <ul>
+            <li><strong>YouTube 唱片</strong>：點房間的「留聲機」或頂部按鈕開啟，可在「唱片紙袋」貼上任何 YouTube 網址換片。</li>
+            <li><strong>離線 MP3</strong>：點「+ 加入 MP3 / 音檔」建立歌單，支援播放、暫停、下一首與進度條拖曳，展示時不怕沒網路。</li>
+            <li><strong>黑膠轉盤</strong>：可手動切換旋轉／暫停黑膠動畫。</li>
+          </ul>
+        </div>
+
+        <div class="tutorial-card">
+          <h3>📁 本機圖片連結 & 備份匯出</h3>
+          <ul>
+            <li><strong>連結圖片資料夾</strong>：點「連結本機『網站』圖片資料夾」選取圖片資料夾，系統會自動比對 449 筆檔名。</li>
+            <li><strong>未配對清單</strong>：點「未配對清單」可查看缺漏檔名並一鍵複製檢查。</li>
+            <li><strong>筆記總匯</strong>：點頂部「匯出全部筆記」可把所有已填寫的書頁筆記打包成 <code>TT_回憶筆記總匯.md</code>。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modals -->
+  <div class="modal" id="gramoModal">
+    <div class="vinyl-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <div style="font-size:11px;color:var(--accent-amber);letter-spacing:0.12em;font-weight:700">GRAMOPHONE · VINYL & MP3 PLAYER</div>
+          <h2 style="margin:2px 0 0;font-size:20px" id="trackTitle">TT 的預設唱片（OkNo_N85em0）</h2>
+        </div>
+        <button class="btn dark" id="closeGramoBtn">✕ 關閉</button>
+      </div>
+      <div class="mp3-deck">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <strong style="font-size:13px">🎧 主要播放器 · 離線 MP3 播放清單（<span id="mp3CurrentName">尚未載入音檔</span>）</strong>
+          <label class="btn primary" style="font-size:12px;padding:4px 10px">
+            + 加入 MP3 / 音檔
+            <input type="file" id="mp3UploadInput" accept="audio/*" multiple hidden />
+          </label>
+        </div>
+        <div style="margin-top:6px;font-size:12px;color:var(--muted)">展示建議：直接載入本機 MP3 播放最穩（免 GitHub 容量限制）；YouTube 內嵌易跳「錯誤 153」，建議改用下方外部連結開新分頁。</div>
+        <div class="progress-row">
+          <span id="mp3TimeCurrent">00:00</span>
+          <input type="range" id="mp3Seek" min="0" max="100" value="0" step="0.1" />
+          <span id="mp3TimeTotal">00:00</span>
+          <button class="btn dark" id="mp3PlayBtn" style="padding:4px 10px;font-size:12px">▶ 播放</button>
+          <button class="btn dark" id="mp3NextBtn" style="padding:4px 10px;font-size:12px">⏭ 下一首</button>
+        </div>
+        <div class="playlist-box" id="mp3Playlist"></div>
+        <audio id="mp3Audio" preload="metadata"></audio>
+      </div>
+      <div class="vinyl-layout" style="margin-top:12px;padding-top:12px;border-top:1px dashed #dcd9d0">
+        <div class="vinyl-disc paused" id="vinylDisc"><div class="vinyl-label">TT MIX</div></div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <span style="font-size:12px;color:var(--muted)">備援 · YouTube 外部開啟（預設收合內嵌框，避免錯誤 153）</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn dark" id="toggleYtEmbedBtn" style="font-size:11px;padding:4px 10px">展開內嵌框</button>
+              <a id="ytExternalLink" class="btn primary" style="font-size:11px;padding:4px 10px" href="https://youtu.be/OkNo_N85em0" target="_blank" rel="noopener noreferrer">↗ 前往 YouTube 播放</a>
+            </div>
+          </div>
+          <div id="ytEmbedWrap" style="display:none;background:#100d0b;border:2px solid #222220;border-radius:2px;overflow:hidden;aspect-ratio:16/9">
+            <iframe id="ytIframe" width="100%" height="100%" style="border:0"
+              src="https://www.youtube.com/embed/OkNo_N85em0?rel=0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="player-controls">
+        <button class="btn dark" id="playToggleBtn">⏸ 旋轉 / 暫停黑膠</button>
+        <button class="btn primary" id="openSleeveBtn">📂 唱片紙袋（換 YouTube 連結）</button>
+      </div>
+      <div class="sleeve-panel" id="sleevePanel">
+        <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">貼上任何 YouTube 網址或影片 ID：</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="text" id="customYtInput" placeholder="例如 https://youtu.be/OkNo_N85em0" style="flex:1;padding:8px 12px;border-radius:2px;border:1px solid #bab6ad;background:#fff;color:var(--ink)" />
+          <button class="btn primary" id="loadYtBtn">換片播放</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="auditModal">
+    <div class="audit-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <div style="font-size:11px;color:var(--accent-amber);font-weight:800;letter-spacing:0.1em">IMAGE MATCH AUDIT</div>
+          <h2 style="margin:2px 0 0;font-size:19px" id="auditSummary">未配對清單</h2>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="copyAuditBtn">複製清單</button>
+          <button class="btn primary" id="closeAuditBtn">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="audit-list" id="auditList"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="book3dModal">
+    <div class="book3d-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:var(--accent-amber);font-weight:700">3D 書本預覽 — 按住拖曳可 360° 旋轉</span>
+        <button class="btn dark" id="close3dBtn">✕ 放回書櫃</button>
+      </div>
+      <div class="scene-3d" id="scene3d">
+        <div class="book-3d" id="book3dObj">
+          <div class="bface front" id="b3Front"></div>
+          <div class="bface back" id="b3Back"></div>
+          <div class="bface spine" id="b3Spine"></div>
+          <div class="bface pages"></div>
+          <div class="bface cap-top"></div>
+          <div class="bface cap-bottom"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="btn dark" data-angle="front">正面</button>
+        <button class="btn dark" data-angle="spine">書脊</button>
+        <button class="btn dark" data-angle="back">書背</button>
+        <button class="btn dark" data-angle="tilt">俯視</button>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <button class="btn dark" id="reset3dBtn">重置角度</button>
+        <button class="btn primary" id="openReaderBtn">翻開書本閱讀 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="readerModal">
+    <div class="reader-card">
+      <div class="reader-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="item-tag" id="rCat" style="font-size:12px"></span>
+          <span id="rId" style="color:var(--muted);font-size:13px"></span>
+          <strong id="rTitle" style="font-size:18px"></strong>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="rRandomBtn">✦ 隨機抽一本</button>
+          <button class="btn primary" id="closeReaderBtn">✕ 闔上書本</button>
+        </div>
+      </div>
+      <div class="spread" id="spreadBox"></div>
+      <div class="reader-bar">
+        <button class="btn" id="prevSpreadBtn">← 上一頁</button>
+        <span id="spreadIndicator" style="font-size:13px;color:var(--muted)">書頁 1-2 / 4</span>
+        <button class="btn primary" id="nextSpreadBtn">下一頁 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ttWheelModal" class="wheel-overlay" role="dialog" aria-modal="true">
+    <div class="wheel-modal">
+      <button type="button" id="closeWheelBtn" class="wheel-close">✕</button>
+      <h3 style="margin:0 0 6px;">隨機抽書大轉盤</h3>
+      <div id="ttWheelStatus" style="font-size:13px;color:var(--muted);">從書櫃精選 12 本，點擊中央旋轉！</div>
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <canvas id="ttWheelCanvas" width="600" height="600"></canvas>
+        <button type="button" id="ttWheelSpinBtn" class="wheel-spin-btn">開始旋轉</button>
+      </div>
+      <div id="ttWheelResult" style="min-height:28px;font-weight:700;color:var(--accent-amber);"></div>
+      <div class="wheel-actions">
+        <button type="button" id="ttWheelReshuffleBtn" class="wheel-btn">換一批 12 本</button>
+        <button type="button" id="ttWheelOpenBookBtn" class="wheel-btn wheel-btn-gold" style="display:none;">翻開這本書 →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="courseFooter" style="margin:28px auto 64px;max-width:1120px;padding:12px 18px;border-top:1px solid #dcd9d0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);">
+    <span>AI 網頁設計與視覺規劃期末實作 — TT 的書櫃房間</span>
+    <span>報告備援提示：本機資料以瀏覽器暫存為主，展示時可搭配「匯出全部筆記」備份檔。</span>
+  </footer>
+
+  <div class="toast" id="toastBox"></div>
+  <div id="roomBubblePopup" role="status" aria-live="polite"></div>
+
+  <div id="roomSfxControls" aria-label="房間互動控制">
+    <button type="button" id="resetCharPosBtn" class="btn">🧲 重置角色位置</button>
+    <button type="button" id="roomDayNightBtn" class="btn">🌙 黑夜場景</button>
+    <button type="button" id="roomTestSfxBtn" class="btn">🎵 試聽音效</button>
+    <button type="button" id="roomMuteBtn" class="btn">🔊 音效開</button>
+  </div>
+
+  <script>
+    const PALETTE = {
+      '遊戲': '#284b3c',
+      '卡通動漫': '#7c3f2a',
+      '實況主與創作者': '#2f4563',
+      '音樂': '#5b3f66',
+      'SCP系列': '#33363b',
+      '迷因': '#6b5a24'
+    };
+    const SUB_TWEAKS = {
+      '遊戲天堂系列': '#a8383b', 'Play商店系列': '#2f6fa3', '.io系列': '#2f7d57',
+      '電腦手機遊戲系列': '#b8862d', '紅白機系列': '#8c4a27', '卡通頻道': '#c25934',
+      '迪士尼頻道': '#2e5c9a', 'Momo電視台': '#b54878', '東森幼幼台': '#c97b28',
+      '尼克兒童頻道': '#d96b27', '動漫瘋': '#4b6b9c', '劇迷': '#6d4c7d',
+      '宮崎 駿 作品': '#3d6b5e',
+      'SCP系列': '#2c2f36'
+    };
+    const CREATOR_SUBS = new Set([
+      '遊戲實況', 'YouTube', 'bilibili', 'vtuber公司',
+      '搞笑和講解實況主', 'Minecraft實況主', '圖文作家', '外國實況主'
+    ]);
+    function getBookColor(item) {
+      if (!item) return '#3d3a35';
+      if (item.sub && CREATOR_SUBS.has(item.sub)) return PALETTE['實況主與創作者'] || '#2f4563';
+      if (item.sub && SUB_TWEAKS[item.sub]) return SUB_TWEAKS[item.sub];
+      return PALETTE[item.cat] || '#3d3a35';
+    }
+
+    const MEMORIES_DATA = [{"id": 1, "title": "老爹路易店系列", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "老爹路易.png", "url": "https://i-gamer.net/web/?Tag=%A6%D1%AFR%B8%F4%A9%F6"}, {"id": 2, "title": "冰火人神殿冒險", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "冰火人神殿冒險.png", "url": "https://i-gamer.net/web/?Tag=%A6B%A4%F5%A4H"}, {"id": 3, "title": "Ben 10 少年駭客", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "Ben_10_少年駭客.png", "url": "https://i-gamer.net/web/?ch=search&keyword=Ben%2010%20"}, {"id": 4, "title": "亨利火柴人系列", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "火柴人系列.png", "url": "https://i-gamer.net/site/6427.html"}, {"id": 5, "title": "冰淇淋壞蛋", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "冰淇淋壞蛋.png", "url": "https://i-gamer.net/web/?ch=search&keyword=%A6B%B2N%B2O%C3a%B3J"}, {"id": 6, "title": "爆爆王", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "爆爆王.png", "url": "https://i-gamer.net/web/?ch=search&keyword=%C3z%C3z%A4%FD"}, {"id": 7, "title": "彈水阿給", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "彈水阿給.png", "url": "https://i-gamer.net/site/668.html"}, {"id": 8, "title": "搞怪調酒師", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "搞怪調酒師.png", "url": "https://i-gamer.net/web/?ch=search&keyword=%B7d%A9%C7%BD%D5%B0s%AEv"}, {"id": 9, "title": "電腦終結者", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "電腦終結者.png", "url": "https://i-gamer.net/site/592.html"}, {"id": 10, "title": "狂扁老師", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "狂扁老師.png", "url": "https://i-gamer.net/site/4256.html"}, {"id": 11, "title": "幹掉老板的方法", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "幹掉老板的方法.png", "url": "https://i-gamer.net/web/?ch=search&keyword=%B7F%B1%BC%A6%D1%AAO%AA%BA%A4%E8%AAk"}, {"id": 12, "title": "惡整女友完全版", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "惡整女友完全版.png", "url": "https://i-gamer.net/site/4119.html"}, {"id": 13, "title": "電鋸殺人狂", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "電鋸殺人狂.png", "url": "https://i-gamer.net/web/?ch=search&keyword=%B9q%BF%F7%B1%FE%A4H%A8g"}, {"id": 14, "title": "流浪漢之城市破壞狂", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "流浪漢之城市破壞狂.png", "url": "https://i-gamer.net/site/5456.html"}, {"id": 15, "title": "便便超人", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "便便超人.png", "url": "https://i-gamer.net/web/?ch=search&keyword=%ABK%ABK%B6W%A4H"}, {"id": 16, "title": "大便貓女郎", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "大便貓女郎.png", "url": "https://i-gamer.net/site/3273.html"}, {"id": 17, "title": "格鬥遊戲", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "格鬥遊戲.png", "url": "https://i-gamer.net/web/?Tag=%AE%E6%B0%AB"}, {"id": 18, "title": "紫色恐怖", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "紫色恐怖.png", "url": "https://i-gamer.net/web/?ch=search&keyword=%B5%B5%A6%E2%AE%A3%A9%C6"}, {"id": 19, "title": "死亡實驗室", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "死亡實驗室.png", "url": "https://i-gamer.net/web/?ch=search&keyword=%A6%BA%A4`%B9%EA%C5%E7%AB%C7"}, {"id": 20, "title": "恐怖之家2", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "恐怖之家２.png", "url": "https://i-gamer.net/site/11334.html"}, {"id": 21, "title": "死亡之路", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "死亡之路.png", "url": "https://i-gamer.net/web/?ch=search&keyword=%A6%BA%A4`%A4%A7%B8%F4"}, {"id": 22, "title": "斷手的百萬富翁", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "斷手的百萬富翁.png", "url": "https://i-gamer.net/site/11745.html"}, {"id": 23, "title": "遊戲天堂平台照片", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "遊戲天堂平台.png", "url": "https://i-gamer.net/"}, {"id": 24, "title": "http://agar.io/", "sub": ".io系列", "cat": "遊戲", "media": "Agar.io.png", "url": "https://www.crazygames.com/game/agario"}, {"id": 25, "title": "http://slither.io/", "sub": ".io系列", "cat": "遊戲", "media": "Slither.io.png", "url": "https://www.crazygames.com/game/gulper-io"}, {"id": 26, "title": "http://diep.io/", "sub": ".io系列", "cat": "遊戲", "media": "Diep.io.png", "url": "https://www.crazygames.com/game/diepio"}, {"id": 27, "title": "http://zombsroyale.io/", "sub": ".io系列", "cat": "遊戲", "media": "ZombsRoyale.io.png", "url": "https://www.crazygames.com/game/battledudes-io"}, {"id": 28, "title": "http://mope.io/", "sub": ".io系列", "cat": "遊戲", "media": "mope.io.png", "url": "https://www.crazygames.com/game/mopeio"}, {"id": 29, "title": ".io系列平台照片", "sub": ".io系列", "cat": "遊戲", "media": "CrazyGames_平台.png", "url": "https://www.crazygames.com/"}, {"id": 30, "title": "Geometry Dash Lite", "sub": "Play商店系列", "cat": "遊戲", "media": "Geometry_Dash_Lite.png", "url": "https://play.google.com/store/search?q=Geometry%20Dash%20Lite&c=apps"}, {"id": 31, "title": "Granny", "sub": "Play商店系列", "cat": "遊戲", "media": "Granny.png", "url": "https://play.google.com/store/search?q=Granny&c=apps"}, {"id": 32, "title": "Super Mechs", "sub": "Play商店系列", "cat": "遊戲", "media": "Super_Mechs.png", "url": "https://play.google.com/store/search?q=Super%20Mechs&c=apps"}, {"id": 33, "title": "Free Fire", "sub": "Play商店系列", "cat": "遊戲", "media": "Free_Fire.png", "url": "https://play.google.com/store/search?q=Free%20Fire&c=apps"}, {"id": 34, "title": "Temple Run", "sub": "Play商店系列", "cat": "遊戲", "media": "Temple_Run.png", "url": "https://play.google.com/store/search?q=Temple%20Run&c=apps"}, {"id": 35, "title": "Cut the Rope", "sub": "Play商店系列", "cat": "遊戲", "media": "Cut_the_Rope.png", "url": "https://play.google.com/store/apps/details?id=com.zeptolab.ctr.ads"}, {"id": 36, "title": "Hungry Shark Evolution", "sub": "Play商店系列", "cat": "遊戲", "media": "Hungry_Shark_Evolution.png", "url": "https://play.google.com/store/search?q=Hungry%20Shark%20Evolution&c=apps"}, {"id": 37, "title": "暗影格鬥", "sub": "Play商店系列", "cat": "遊戲", "media": "暗影格鬥.png", "url": "https://play.google.com/store/apps/details?id=com.nekki.shadowfight"}, {"id": 38, "title": "瘋狂噴氣機", "sub": "Play商店系列", "cat": "遊戲", "media": "瘋狂噴氣機.png", "url": "https://play.google.com/store/apps/details?id=com.halfbrick.jetpackjoyride"}, {"id": 39, "title": "水果忍者", "sub": "Play商店系列", "cat": "遊戲", "media": "水果忍者.png", "url": "https://play.google.com/store/search?q=%E6%B0%B4%E6%9E%9C%E5%BF%8D%E8%80%85&c=apps"}, {"id": 40, "title": "地鐵跑酷", "sub": "Play商店系列", "cat": "遊戲", "media": "地鐵跑酷.png", "url": "https://play.google.com/store/search?q=%E5%9C%B0%E9%90%B5%E8%B7%91%E9%85%B7&c=apps"}, {"id": 41, "title": "跑跑薑餅人", "sub": "Play商店系列", "cat": "遊戲", "media": "跑跑薑餅人.png", "url": "https://play.google.com/store/search?q=%E8%B7%91%E8%B7%91%E8%96%91%E9%A4%85%E4%BA%BA&c=apps"}, {"id": 42, "title": "黑白鋼琴", "sub": "Play商店系列", "cat": "遊戲", "media": "黑白鋼琴.png", "url": "https://play.google.com/store/apps/details?id=com.kooapps.pianotiles2gp"}, {"id": 43, "title": "全民槍戰", "sub": "Play商店系列", "cat": "遊戲", "media": "全民槍戰.png", "url": "https://play.google.com/store/search?q=%E5%85%A8%E6%B0%91%E6%A7%8D%E6%88%B0&c=apps"}, {"id": 44, "title": "傳說對決", "sub": "Play商店系列", "cat": "遊戲", "media": "傳說對決.png", "url": "https://play.google.com/store/search?q=%E5%82%B3%E8%AA%AA%E5%B0%8D%E6%B1%BA&c=apps"}, {"id": 45, "title": "決勝時刻", "sub": "Play商店系列", "cat": "遊戲", "media": "決勝時刻.png", "url": "https://play.google.com/store/apps/details?id=com.garena.game.codm"}, {"id": 46, "title": "極速領域", "sub": "Play商店系列", "cat": "遊戲", "media": "極速領域.png", "url": "https://play.google.com/store/apps/details?id=com.garena.game.fctw"}, {"id": 47, "title": "皇室戰爭", "sub": "Play商店系列", "cat": "遊戲", "media": "皇室戰爭.png", "url": "https://play.google.com/store/search?q=%E7%9A%87%E5%AE%A4%E6%88%B0%E7%88%AD&c=apps"}, {"id": 48, "title": "部落衝突", "sub": "Play商店系列", "cat": "遊戲", "media": "部落衝突.png", "url": "https://play.google.com/store/apps/details?id=com.supercell.clashofclans"}, {"id": 49, "title": "荒野亂鬥", "sub": "Play商店系列", "cat": "遊戲", "media": "荒野亂鬥.png", "url": "https://play.google.com/store/apps/details?id=com.supercell.brawlstars"}, {"id": 50, "title": "荒野行動", "sub": "Play商店系列", "cat": "遊戲", "media": "荒野行動.png", "url": "https://play.google.com/store/apps/details?id=com.netease.hyxdtw"}, {"id": 51, "title": "Play商店平台照片", "sub": "Play商店系列", "cat": "遊戲", "media": "Play商店平台.png", "url": "https://play.google.com/store/games"}, {"id": 52, "title": "Roblox", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Roblox.png", "url": "https://www.roblox.com/home"}, {"id": 53, "title": "Minecraft", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Minecraft.png", "url": "https://www.minecraft.net/zh-hant"}, {"id": 54, "title": "Friday Night Funkin", "sub": "Play商店系列", "cat": "遊戲", "media": "Friday_Night_Funkin.png", "url": "https://play.google.com/store/apps/details?id=me.funkin.fnf&hl=zh_TW"}, {"id": 55, "title": "Madness Combat", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Madness_Combat.png", "url": "https://www.crazygames.com/game/madness-project-nexus"}, {"id": 56, "title": "Age of war", "sub": ".io系列", "cat": "遊戲", "media": "Age_of_war_2.png", "url": "https://www.crazygames.com/game/age-of-war"}, {"id": 57, "title": "Happy Wheels", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Happy_Wheels.png", "url": "https://totaljerkface.com/happy_wheels.tjf"}, {"id": 58, "title": "Undertale", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Undertale.png", "url": "https://store.steampowered.com/app/391540/Undertale/"}, {"id": 59, "title": "黃金礦工", "sub": "遊戲天堂系列", "cat": "遊戲", "media": "黃金礦工.png", "url": "https://www.i-gamer.net/site/875.html"}, {"id": 60, "title": "糖果傳奇", "sub": "Play商店系列", "cat": "遊戲", "media": "糖果傳奇.png", "url": "https://play.google.com/store/apps/details/Candy_Crush_Saga?id=com.king.candycrushsaga&hl=zh_TW"}, {"id": 61, "title": "迷你世界", "sub": "Play商店系列", "cat": "遊戲", "media": "迷你世界.png", "url": "https://play.google.com/store/apps/details?id=com.playmini.miniworld&hl=zh_TW"}, {"id": 62, "title": "斷網小恐龍", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "斷網小恐龍.png", "url": "https://elgoog.hk/dinosaur-game/#google_vignette"}, {"id": 63, "title": "踩地雷", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "踩地雷.png", "url": "https://minesweeper.online/tw/"}, {"id": 64, "title": "Steam平台照片", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Steam.png", "url": "https://store.steampowered.com/?l=tchinese"}, {"id": 65, "title": "小朋友下階梯", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "小朋友下階梯.png", "url": "https://www.arealme.com/100-floor-challenge/zh/"}, {"id": 66, "title": "Five Nights at Freddy's", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Five_Nights_at_Freddys.png", "url": "https://store.steampowered.com/app/319510/Five_Nights_at_Freddys/?l=tchinese&curator_clanid=29519836"}, {"id": 67, "title": "Grand Theft Auto V", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "GTA.png", "url": "https://store.steampowered.com/app/3240220/Grand_Theft_Auto_V_%E5%BC%B7%E5%8C%96%E7%89%88/"}, {"id": 68, "title": "第五人格", "sub": "Play商店系列", "cat": "遊戲", "media": "第五人格.png", "url": "https://play.google.com/store/apps/details?id=com.netease.idv_tw.googleplay&hl=zh_TW"}, {"id": 69, "title": "Plants vs. Zombies GOTY Edition", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Plants_vs._Zombies_GOTY_Edition.png", "url": "https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/"}, {"id": 70, "title": "Team Fortress 2", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Team_Fortress_2.png", "url": "https://store.steampowered.com/app/440/Team_Fortress_2/"}, {"id": 71, "title": "超級瑪利歐兄弟", "sub": "紅白機系列", "cat": "遊戲", "media": "超級瑪利歐兄弟.png", "url": "https://www.i-gamer.net/web/?Tag=%BA%BF%B2%FA%A5S%A7%CC"}, {"id": 72, "title": "大金剛", "sub": "紅白機系列", "cat": "遊戲", "media": "大金剛.png", "url": "https://dendy.club/zh/dendy/3283-donkey-kong.html"}, {"id": 73, "title": "音速小子", "sub": "紅白機系列", "cat": "遊戲", "media": "音速小子.png", "url": "https://www.i-gamer.net/web/?Tag=%AD%B5%B3t%A4p%A4l"}, {"id": 74, "title": "炸彈超人", "sub": "紅白機系列", "cat": "遊戲", "media": "炸彈超人.png", "url": "https://store.steampowered.com/franchise/bomberman?l=tchinese"}, {"id": 75, "title": "俄羅斯方塊", "sub": "紅白機系列", "cat": "遊戲", "media": "俄羅斯方塊.png", "url": "https://www.i-gamer.net/site/117.html"}, {"id": 76, "title": "吃豆人", "sub": "紅白機系列", "cat": "遊戲", "media": "吃豆人.png", "url": "https://www.google.com/search?q=%E5%90%83%E8%B1%86%E4%BA%BA+%E9%81%8A%E7%8E%A9"}, {"id": 77, "title": "敲冰塊", "sub": "紅白機系列", "cat": "遊戲", "media": "敲冰塊.png", "url": "https://www.yikm.net/play?id=24781"}, {"id": 78, "title": "洛克人", "sub": "紅白機系列", "cat": "遊戲", "media": "洛克人.png", "url": "https://www.yikm.net/play?id=6961"}, {"id": 79, "title": "熱血高校", "sub": "紅白機系列", "cat": "遊戲", "media": "熱血高校.png", "url": "https://easygame.tw/t64973.html"}, {"id": 80, "title": "影子傳說", "sub": "紅白機系列", "cat": "遊戲", "media": "影子傳說.png", "url": "https://nes.game.yuyangzhou.name/games/the_legend_of_kage/zh"}, {"id": 81, "title": "馬戲團", "sub": "紅白機系列", "cat": "遊戲", "media": "馬戲團.png", "url": "https://zh.wikipedia.org/zh-tw/%E9%A6%AC%E6%88%B2%E5%9C%98_(%E9%81%8A%E6%88%B2)"}, {"id": 82, "title": "坦克大戰", "sub": "紅白機系列", "cat": "遊戲", "media": "坦克大戰.png", "url": "https://nes.game.yuyangzhou.name/games/battle_city/zh"}, {"id": 83, "title": "冒險島", "sub": "紅白機系列", "cat": "遊戲", "media": "冒險島.png", "url": "https://www.i-gamer.net/web/?Tag=%AB_%C0I%AEq"}, {"id": 84, "title": "魂斗羅", "sub": "紅白機系列", "cat": "遊戲", "media": "魂斗羅.png", "url": "https://store.steampowered.com/franchise/contra?l=tchinese"}, {"id": 85, "title": "紅白機平台照片", "sub": "紅白機系列", "cat": "遊戲", "media": "紅白機.png", "url": "https://nes.game.yuyangzhou.name/zh"}, {"id": 86, "title": "de jun", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "DE_JuN.png", "url": "https://www.youtube.com/@DEJunMix"}, {"id": 87, "title": "李傑生", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "Jason_杰生.png", "url": "https://www.youtube.com/@JASON_2975"}, {"id": 88, "title": "賴鴻麟", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "賴鴻麟.png", "url": "https://www.youtube.com/@Goujuan"}, {"id": 89, "title": "小毛", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "小毛.png", "url": "https://www.youtube.com/@LilMao9885"}, {"id": 90, "title": "黃子恆", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "黃子恆.png", "url": "https://www.youtube.com/@hide831203"}, {"id": 91, "title": "鍋蓋頭", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "鍋蓋頭.png", "url": "https://www.youtube.com/@jarheadgood"}, {"id": 92, "title": "有感比電", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "有感筆電.png", "url": "https://www.youtube.com/@Daptoper"}, {"id": 93, "title": "DK2.0", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "DK2.0.png", "url": "https://www.youtube.com/@DK2.0"}, {"id": 94, "title": "儒哥", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "Ru儒哥.png", "url": "https://www.youtube.com/@ruge1222"}, {"id": 95, "title": "黃帝", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "Qi_黃帝.png", "url": "https://www.youtube.com/@zxsdexz"}, {"id": 96, "title": "佑哥", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "Yogurt佑哥.png", "url": "https://www.youtube.com/@yogurt6"}, {"id": 97, "title": "BuBuChaCha傳說", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "BuBuChaCha_傳說.png", "url": "https://www.youtube.com/@BBCC"}, {"id": 98, "title": "蠢蠢", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "蠢蠢.png", "url": "https://www.youtube.com/@chun2charles"}, {"id": 99, "title": "YIN", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "YIN.png", "url": "https://www.youtube.com/@YIN1205/featured"}, {"id": 100, "title": "阿津", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "阿津.png", "url": "https://www.youtube.com/@ajin/featured"}, {"id": 101, "title": "老皮", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "老皮.png", "url": "https://www.youtube.com/@tolocat"}, {"id": 102, "title": "哲平", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "kuroko哲平.png", "url": "https://www.youtube.com/@puzpuztetsupei/featured"}, {"id": 103, "title": "聖結石", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "聖結石.png", "url": "https://www.youtube.com/@Saintjey1113"}, {"id": 104, "title": "放火", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "放火.png", "url": "https://www.youtube.com/@louislee0602/videos"}, {"id": 105, "title": "小玉", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "小玉.png", "url": "https://www.youtube.com/@%E5%B0%8F%E7%8E%89-s3o"}, {"id": 106, "title": "尊", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "人生肥宅x尊.png", "url": "https://www.youtube.com/@loserzun"}, {"id": 107, "title": "三度C", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "三度C.png", "url": "https://www.youtube.com/@3doc9553"}, {"id": 108, "title": "黃氏兄弟", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "黃氏兄弟.png", "url": "https://www.youtube.com/@%E9%BB%83%E6%B0%8F%E5%85%84%E5%BC%9F"}, {"id": 109, "title": "蔡阿嘎", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "蔡阿嘎.png", "url": "https://www.youtube.com/@TsaiAGa"}, {"id": 110, "title": "館長", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "館長惡名昭彰.png", "url": "https://www.youtube.com/@Notorious_3cm"}, {"id": 111, "title": "HowFun", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "HowFun.png", "url": "https://www.youtube.com/@howfunofficial"}, {"id": 112, "title": "超粒方", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "超粒方.png", "url": "https://www.youtube.com/@%E8%B6%85%E7%B2%92%E6%96%B9"}, {"id": 113, "title": "胡子Huzi", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "胡子Huzi.png", "url": "https://www.youtube.com/@%E8%83%A1%E5%AD%90Huzi"}, {"id": 114, "title": "J-Bao賤葆", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "J-Bao賤葆.png", "url": "https://www.youtube.com/@JBao"}, {"id": 115, "title": "頑Game", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "頑GAME.png", "url": "https://www.youtube.com/@playthreesmallgames"}, {"id": 116, "title": "狠愛演", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "狠愛演.png", "url": "https://www.youtube.com/@%E7%8B%A0%E6%84%9B%E6%BC%94-g5h"}, {"id": 117, "title": "眾量級", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "眾量級CROWD.png", "url": "https://www.youtube.com/@crowd1111"}, {"id": 118, "title": "這群人TGOP", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "這群人TGOP.png", "url": "https://www.youtube.com/@thisgroupofpeople"}, {"id": 119, "title": "阿神", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "阿神.png", "url": "https://www.youtube.com/@AshanKouki"}, {"id": 120, "title": "小白", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "小白.png", "url": "https://www.youtube.com/@whitegx/featured"}, {"id": 121, "title": "羽毛", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "羽毛.png", "url": "https://www.youtube.com/@shygolone/featured"}, {"id": 122, "title": "小光", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "小光.png", "url": "https://www.youtube.com/@%E9%9B%99%E8%81%B2%E9%A1%9E%E5%B0%8F%E5%85%89%E5%85%89/featured"}, {"id": 123, "title": "巧克力", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "巧克力.png", "url": "https://www.youtube.com/@oeurxhichocolate/featured"}, {"id": 124, "title": "鬼鬼", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "鬼鬼.png", "url": "https://www.youtube.com/@Onityan"}, {"id": 125, "title": "紅月", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "紅月.png", "url": "https://www.youtube.com/@MoonRed"}, {"id": 126, "title": "小妞", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "小妞.png", "url": "https://www.youtube.com/@%E5%B0%8F%E5%A6%9E/videos"}, {"id": 127, "title": "舞秋風", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "舞秋風.png", "url": "https://www.youtube.com/@MrChesterccj"}, {"id": 128, "title": "哈記", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "哈記.png", "url": "https://www.youtube.com/@RSPHageeshow"}, {"id": 129, "title": "禾卯", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "禾卯.png", "url": "https://www.youtube.com/@mou666/videos"}, {"id": 130, "title": "阿斯", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "阿斯.png", "url": "https://www.youtube.com/@%E9%98%BF%E6%96%AFasuperman"}, {"id": 131, "title": "雪兔", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "雪兔.png", "url": "https://www.youtube.com/@snowrabbit0821"}, {"id": 132, "title": "紙片模型", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "紙片模型.png", "url": "https://www.youtube.com/@Paper_MC"}, {"id": 133, "title": "三尾木木犬", "sub": "Minecraft實況主", "cat": "實況主與創作者", "media": "三尾木木犬.png", "url": "https://www.youtube.com/@MumuCyuan"}, {"id": 134, "title": "洋蔥", "sub": "圖文作家", "cat": "實況主與創作者", "media": "Onion_Man.png", "url": "https://www.youtube.com/@onion_man"}, {"id": 135, "title": "微疼", "sub": "圖文作家", "cat": "實況主與創作者", "media": "微疼.png", "url": "https://www.youtube.com/@wei-teng"}, {"id": 136, "title": "阿啾", "sub": "圖文作家", "cat": "實況主與創作者", "media": "阿啾.png", "url": "https://www.youtube.com/@achusan0817"}, {"id": 137, "title": "鹿人", "sub": "圖文作家", "cat": "實況主與創作者", "media": "鹿人與泥鰍小劇場.png", "url": "https://www.youtube.com/@lurentwodeerman"}, {"id": 138, "title": "蛋哥", "sub": "圖文作家", "cat": "實況主與創作者", "media": "蛋哥超有事.png", "url": "https://www.youtube.com/@eggthings"}, {"id": 139, "title": "啾啾妹", "sub": "圖文作家", "cat": "實況主與創作者", "media": "啾啾妹.png", "url": "https://www.youtube.com/@CHUCHUMEI"}, {"id": 140, "title": "辛卡", "sub": "圖文作家", "cat": "實況主與創作者", "media": "辛卡拍咪啊.png", "url": "https://www.youtube.com/@sinkobadguy"}, {"id": 141, "title": "markiplier", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Markiplier.png", "url": "https://www.youtube.com/@markiplier"}, {"id": 142, "title": "PewDiePie", "sub": "外國實況主", "cat": "實況主與創作者", "media": "PewDiePie.png", "url": "https://www.youtube.com/@PewDiePie"}, {"id": 143, "title": "MrBeast", "sub": "外國實況主", "cat": "實況主與創作者", "media": "MrBeast.png", "url": "https://www.youtube.com/@MrBeast"}, {"id": 144, "title": "annoying orange", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Annoying_Orange.png", "url": "https://www.youtube.com/@AnnoyingOrange"}, {"id": 145, "title": "NinjaCharlieT", "sub": "外國實況主", "cat": "實況主與創作者", "media": "NinjaCharlieT.png", "url": "https://www.youtube.com/@NinjaCharlieT"}, {"id": 146, "title": "Squared Media", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Squared_Media.png", "url": "https://www.youtube.com/@SquaredMediaYT"}, {"id": 147, "title": "ClearlyConfused", "sub": "外國實況主", "cat": "實況主與創作者", "media": "ClearlyConfused.png", "url": "https://www.youtube.com/@ClearlyConfused"}, {"id": 148, "title": "Father Ferguson", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Father_Ferguson.png", "url": "https://www.youtube.com/@fatherferguson9933"}, {"id": 149, "title": "Brent Kennedy", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Brent_Kennedy.png", "url": "https://www.youtube.com/@SuperBrentendo"}, {"id": 150, "title": "SoKrispyMedia", "sub": "外國實況主", "cat": "實況主與創作者", "media": "SoKrispyMedia.png", "url": "https://www.youtube.com/@SoKrispyMedia"}, {"id": 151, "title": "The Winglet", "sub": "外國實況主", "cat": "實況主與創作者", "media": "The_Winglet.png", "url": "https://www.youtube.com/@the_winglet"}, {"id": 152, "title": "teamfortress", "sub": "外國實況主", "cat": "實況主與創作者", "media": "teamfortress.png", "url": "https://www.youtube.com/@teamfortress"}, {"id": 153, "title": "Corridor Digital", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Corridor_Digital.png", "url": "https://www.youtube.com/@Corridor"}, {"id": 154, "title": "Blue Monkey", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Blue_Monkey.png", "url": "https://www.youtube.com/@BlueMonkey"}, {"id": 155, "title": "FrediSaalAnimations", "sub": "外國實況主", "cat": "實況主與創作者", "media": "FrediSaalAnimations.png", "url": "https://www.youtube.com/@fredisaalanimations"}, {"id": 156, "title": "AlanBecker", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Alan_Becker.png", "url": "https://www.youtube.com/@alanbecker"}, {"id": 157, "title": "LowLevelNoob", "sub": "外國實況主", "cat": "實況主與創作者", "media": "LowLevelNoob.png", "url": "https://www.youtube.com/@LowLevelNoob"}, {"id": 158, "title": "PES", "sub": "外國實況主", "cat": "實況主與創作者", "media": "PES.png", "url": "https://www.youtube.com/@PESfilm"}, {"id": 159, "title": "MondoMedia", "sub": "外國實況主", "cat": "實況主與創作者", "media": "MondoMedia.png", "url": "https://www.youtube.com/@MondoMedia/videos"}, {"id": 160, "title": "Eddsworld", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Eddsworld.png", "url": "https://www.youtube.com/@eddsworld"}, {"id": 161, "title": "CasvandePol", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Cas_van_de_Pol.png", "url": "https://www.youtube.com/@cas"}, {"id": 162, "title": "KlunaTik", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Kluna_Tik.png", "url": "https://www.youtube.com/@klunatik"}, {"id": 163, "title": "CamilaCuevas", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Camila_Cuevas.png", "url": "https://www.youtube.com/@camilacuevas"}, {"id": 164, "title": "zeenanas", "sub": "外國實況主", "cat": "實況主與創作者", "media": "zeenanas.png", "url": "https://www.youtube.com/@zeenanas"}, {"id": 165, "title": "RRcherrypie", "sub": "外國實況主", "cat": "實況主與創作者", "media": "RRcherrypie.png", "url": "https://www.youtube.com/@RRcherrypie"}, {"id": 166, "title": "kanashiipanda", "sub": "外國實況主", "cat": "實況主與創作者", "media": "kanashiipanda.png", "url": "https://www.youtube.com/@kanashiipanda"}, {"id": 167, "title": "SMG4", "sub": "外國實況主", "cat": "實況主與創作者", "media": "SMG4.png", "url": "https://www.youtube.com/@SMG4"}, {"id": 168, "title": "CrashMaul", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Crash_Maul.png", "url": "https://www.youtube.com/@CrashMaul"}, {"id": 169, "title": "CaptainSparklez", "sub": "外國實況主", "cat": "實況主與創作者", "media": "CaptainSparklez.png", "url": "https://www.youtube.com/@CaptainSparklez"}, {"id": 170, "title": "Stillcraft", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Stillcraft_Animations.png", "url": "https://www.youtube.com/@user-xo8hb6rt5c"}, {"id": 171, "title": "OMFG", "sub": "外國實況主", "cat": "實況主與創作者", "media": "OMFG.png", "url": "https://www.youtube.com/channel/UCMkh-WZrlhqwh_m42ZQNe7g"}, {"id": 172, "title": "TheFatRat", "sub": "外國實況主", "cat": "實況主與創作者", "media": "TheFatRat.png", "url": "https://www.youtube.com/channel/UCa_UMppcMsHIzb5LDx1u9zQ"}, {"id": 173, "title": "英雄日常Heroisme", "sub": "搞笑和講解實況主", "cat": "實況主與創作者", "media": "英雄日常.png", "url": "https://www.youtube.com/@Heroisme"}, {"id": 174, "title": "Aaron Esser", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Aaron_Esser.png", "url": "https://www.youtube.com/@AaronEsser"}, {"id": 175, "title": "PDK Films", "sub": "外國實況主", "cat": "實況主與創作者", "media": "PDK_Films.png", "url": "https://www.youtube.com/@PDKFilms"}, {"id": 176, "title": "GLITCH", "sub": "外國實況主", "cat": "實況主與創作者", "media": "GLITCH.png", "url": "https://www.youtube.com/@GLITCH"}, {"id": 177, "title": "Dude Perfect", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Dude_Perfect.png", "url": "https://www.youtube.com/@dudeperfect"}, {"id": 178, "title": "5-MINUTE REPAIR", "sub": "外國實況主", "cat": "實況主與創作者", "media": "5-MINUTE_REPAIR.png", "url": "https://www.youtube.com/@5MINUTEREPAIR/videos"}, {"id": 179, "title": "LINE 旅遊大亨", "sub": "Play商店系列", "cat": "遊戲", "media": "LINE_旅遊大亨.png", "url": "https://play.google.com/store/apps/details?id=com.linecorp.LGGRTW"}, {"id": 180, "title": "LINE Pokopoko", "sub": "Play商店系列", "cat": "遊戲", "media": "LINE_Rangers.png", "url": "https://play.google.com/store/apps/details?id=com.linecorp.LGPKPK"}, {"id": 181, "title": "LINE Rangers", "sub": "Play商店系列", "cat": "遊戲", "media": "LINE_Pokopoko.png", "url": "https://play.google.com/store/apps/details?id=com.linecorp.LGRGS"}, {"id": 182, "title": "穿越火線", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "穿越火線.png", "url": "https://cf.qq.com/main.shtml"}, {"id": 183, "title": "Counter-Strike 2", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Counter-Strike_2.png", "url": "https://store.steampowered.com/app/730/CounterStrike_2/"}, {"id": 184, "title": "卡通頻道 平台照片", "sub": "卡通頻道", "cat": "卡通動漫", "media": "卡通頻道NC.png", "url": "https://www.youtube.com/@cartoonnetworkasia/videos"}, {"id": 185, "title": "迪士尼 平台照片", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "迪士尼頻道.png", "url": "https://www.disneyplus.com/zh-tw/browse/page-906c4af2-6f3f-42d0-8358-306d3cf461d4"}, {"id": 186, "title": "Momo電視平台照片", "sub": "Momo電視台", "cat": "卡通動漫", "media": "Momo電視台.png", "url": "https://www.momokids.com.tw/"}, {"id": 187, "title": "東森幼幼平台照片", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "東森幼幼台.png", "url": "https://yoyotv.ebc.net.tw/"}, {"id": 188, "title": "探險活寶", "sub": "卡通頻道", "cat": "卡通動漫", "media": "探險活寶.webp", "url": ""}, {"id": 189, "title": "天兵公園", "sub": "卡通頻道", "cat": "卡通動漫", "media": "天兵公園.jpg", "url": ""}, {"id": 190, "title": "阿甘妙世界", "sub": "卡通頻道", "cat": "卡通動漫", "media": "阿甘妙世界.jpg", "url": ""}, {"id": 191, "title": "Ben 10", "sub": "卡通頻道", "cat": "卡通動漫", "media": "Ben_10.jpg", "url": ""}, {"id": 192, "title": "膽小狗英雄", "sub": "卡通頻道", "cat": "卡通動漫", "media": "膽小狗英雄.jpg", "url": ""}, {"id": 193, "title": "飛天小女警", "sub": "卡通頻道", "cat": "卡通動漫", "media": "飛天小女警.webp", "url": ""}, {"id": 194, "title": "天才阿公", "sub": "卡通頻道", "cat": "卡通動漫", "media": "天才阿公.webp", "url": ""}, {"id": 195, "title": "熊熊遇見你", "sub": "卡通頻道", "cat": "卡通動漫", "media": "熊熊遇見你.jpg", "url": ""}, {"id": 196, "title": "我愛阿噗", "sub": "卡通頻道", "cat": "卡通動漫", "media": "我愛阿噗.jpg", "url": ""}, {"id": 197, "title": "肥貓鬥小強", "sub": "卡通頻道", "cat": "卡通動漫", "media": "肥貓鬥小強.jpg", "url": ""}, {"id": 198, "title": "愛酷一族", "sub": "卡通頻道", "cat": "卡通動漫", "media": "愛酷一族.webp", "url": ""}, {"id": 199, "title": "少年悍將", "sub": "卡通頻道", "cat": "卡通動漫", "media": "少年悍將.jpeg", "url": ""}, {"id": 200, "title": "德克斯特的實驗室", "sub": "卡通頻道", "cat": "卡通動漫", "media": "德克斯特的實驗室.jpg", "url": ""}, {"id": 201, "title": "叔比狗", "sub": "卡通頻道", "cat": "卡通動漫", "media": "史酷比.jpg", "url": ""}, {"id": 202, "title": "愛吃鬼巧達", "sub": "卡通頻道", "cat": "卡通動漫", "media": "愛吃鬼巧達.jpg", "url": ""}, {"id": 203, "title": "飛哥與小佛", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "飛哥與小佛.jpg", "url": ""}, {"id": 204, "title": "神秘小鎮大冒險", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "神秘小鎮大冒險.jpg", "url": ""}, {"id": 205, "title": "星蝶公主", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "星蝶公主.jpg", "url": ""}, {"id": 206, "title": "星際寶貝", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "星際寶貝.jpg", "url": ""}, {"id": 207, "title": "米奇妙妙屋", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "米奇妙妙屋.jpg", "url": ""}, {"id": 208, "title": "麻辣女孩", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "麻辣女孩.jpg", "url": ""}, {"id": 209, "title": "傑克龍", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "傑克龍.jpg", "url": ""}, {"id": 210, "title": "下課後", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "下課後.jpg", "url": ""}, {"id": 211, "title": "魚樂圈", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "魚樂圈.jpg", "url": ""}, {"id": 212, "title": "中國娃Pucca", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "中國娃Pucca.jpg", "url": ""}, {"id": 213, "title": "冒險王奇克", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "冒險王奇克.jpg", "url": ""}, {"id": 214, "title": "少年魔法師", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "少年魔法師.jpg", "url": ""}, {"id": 215, "title": "豆豆先生", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "豆豆先生.jpg", "url": "https://www.youtube.com/user/MrBeancartoonworld"}, {"id": 216, "title": "替身計畫", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "替身計畫.webp", "url": ""}, {"id": 217, "title": "小熊維尼", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "小熊維尼.jpg", "url": ""}, {"id": 218, "title": "真珠美人魚", "sub": "Momo電視台", "cat": "卡通動漫", "media": "真珠美人魚.jpg", "url": ""}, {"id": 219, "title": "魔法咪路咪路", "sub": "Momo電視台", "cat": "卡通動漫", "media": "魔法咪路咪路.jpg", "url": ""}, {"id": 220, "title": "戰鬥陀螺", "sub": "Momo電視台", "cat": "卡通動漫", "media": "戰鬥陀螺.jpg", "url": ""}, {"id": 221, "title": "哈姆太郎", "sub": "Momo電視台", "cat": "卡通動漫", "media": "哈姆太郎.webp", "url": ""}, {"id": 222, "title": "學園愛麗絲", "sub": "Momo電視台", "cat": "卡通動漫", "media": "學園愛麗絲.webp", "url": ""}, {"id": 223, "title": "Hello Kitty 凱蒂貓", "sub": "Momo電視台", "cat": "卡通動漫", "media": "Hello_Kitty_凱蒂貓.jpg", "url": ""}, {"id": 224, "title": "夢色蛋糕師", "sub": "Momo電視台", "cat": "卡通動漫", "media": "夢色蛋糕師.webp", "url": ""}, {"id": 225, "title": "守護甜心", "sub": "Momo電視台", "cat": "卡通動漫", "media": "守護甜心.jpg", "url": ""}, {"id": 226, "title": "快樂小丸日記", "sub": "Momo電視台", "cat": "卡通動漫", "media": "快樂小丸日記.jpg", "url": ""}, {"id": 227, "title": "小紅豆", "sub": "Momo電視台", "cat": "卡通動漫", "media": "小紅豆.jpg", "url": ""}, {"id": 228, "title": "光之美少女", "sub": "Momo電視台", "cat": "卡通動漫", "media": "光之美少女.webp", "url": ""}, {"id": 229, "title": "玩偶遊戲", "sub": "Momo電視台", "cat": "卡通動漫", "media": "玩偶遊戲.jpg", "url": ""}, {"id": 230, "title": "家庭教師", "sub": "Momo電視台", "cat": "卡通動漫", "media": "家庭教師.jpg", "url": ""}, {"id": 231, "title": "犬夜叉", "sub": "Momo電視台", "cat": "卡通動漫", "media": "犬夜叉.jpg", "url": ""}, {"id": 232, "title": "麵包超人", "sub": "Momo電視台", "cat": "卡通動漫", "media": "麵包超人.jpg", "url": ""}, {"id": 233, "title": "海綿寶寶", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "海綿寶寶.jpg", "url": ""}, {"id": 234, "title": "蠟筆小新", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "蠟筆小新.jpg", "url": ""}, {"id": 235, "title": "哆啦A夢", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "哆啦A夢.jpg", "url": ""}, {"id": 236, "title": "我們這一家", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "我們這一家.jpg", "url": ""}, {"id": 237, "title": "神奇寶貝", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "神奇寶貝.jpg", "url": ""}, {"id": 238, "title": "遊戲王", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "遊戲王.jpg", "url": ""}, {"id": 239, "title": "烏龍派出所", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "烏龍派出所.jpg", "url": ""}, {"id": 240, "title": "名偵探柯南", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "名偵探柯南.jpg", "url": ""}, {"id": 241, "title": "櫻桃小丸子", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "櫻桃小丸子.jpg", "url": ""}, {"id": 242, "title": "超人力霸王", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "超人力霸王.jpeg", "url": ""}, {"id": 243, "title": "校園神兵", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "校園神兵.jpg", "url": ""}, {"id": 244, "title": "數碼寶貝", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "數碼寶貝.jpg", "url": ""}, {"id": 245, "title": "網球王子", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "網球王子.jpg", "url": ""}, {"id": 246, "title": "花田少年史", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "花田少年史.webp", "url": ""}, {"id": 247, "title": "忍者哈特利", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "忍者哈特利.jpg", "url": ""}, {"id": 248, "title": "湯姆貓與傑利鼠", "sub": "卡通頻道", "cat": "卡通動漫", "media": "湯姆貓與傑利鼠.jpg", "url": ""}, {"id": 249, "title": "頑皮豹", "sub": "卡通頻道", "cat": "卡通動漫", "media": "頑皮豹.jpg", "url": ""}, {"id": 250, "title": "神臍小捲毛", "sub": "卡通頻道", "cat": "卡通動漫", "media": "神臍小捲毛.jpg", "url": ""}, {"id": 251, "title": "搗蛋三傻", "sub": "卡通頻道", "cat": "卡通動漫", "media": "搗蛋三傻.jpg", "url": ""}, {"id": 252, "title": "小孩大聯盟", "sub": "卡通頻道", "cat": "卡通動漫", "media": "小孩大聯盟.jpg", "url": ""}, {"id": 253, "title": "小公主蘇菲亞", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "小公主蘇菲亞.jpg", "url": ""}, {"id": 254, "title": "米奇歡笑多", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "米奇歡笑多.webp", "url": ""}, {"id": 255, "title": "瓢蟲少女", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "瓢蟲少女.jpg", "url": ""}, {"id": 256, "title": "星際大戰：反抗軍起義", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "星際大戰：反抗軍起義.jpg", "url": ""}, {"id": 257, "title": "酷狗上學記", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "酷狗上學記.webp", "url": ""}, {"id": 258, "title": "庫洛魔法使", "sub": "Momo電視台", "cat": "卡通動漫", "media": "庫洛魔法使.jpg", "url": ""}, {"id": 259, "title": "小魔女DoReMi", "sub": "Momo電視台", "cat": "卡通動漫", "media": "小魔女DoReMi.webp", "url": ""}, {"id": 260, "title": "美少女戰士", "sub": "Momo電視台", "cat": "卡通動漫", "media": "美少女戰士.jpg", "url": ""}, {"id": 261, "title": "熊出沒", "sub": "Momo電視台", "cat": "卡通動漫", "media": "熊出沒.jpg", "url": ""}, {"id": 262, "title": "喜羊羊與灰太狼", "sub": "Momo電視台", "cat": "卡通動漫", "media": "喜羊羊與灰太狼.jpg", "url": ""}, {"id": 263, "title": "笑笑羊", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "笑笑羊.jpg", "url": ""}, {"id": 264, "title": "妖怪手錶", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "妖怪手錶.jpg", "url": ""}, {"id": 265, "title": "彩虹小馬", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "彩虹小馬.webp", "url": ""}, {"id": 266, "title": "閃電十一人", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "閃電十一人.webp", "url": ""}, {"id": 267, "title": "企鵝家族", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "企鵝家族.png", "url": ""}, {"id": 268, "title": "飄向北方", "sub": "音樂", "cat": "音樂", "media": "飄向北方.png", "url": "https://www.youtube.com/watch?v=qIF8xvSA0Gw"}, {"id": 269, "title": "Marshmello", "sub": "音樂", "cat": "音樂", "media": "Marshmello.png", "url": "https://www.youtube.com/watch?v=ALZHF5UqnU4"}, {"id": 270, "title": "I'll Make a Mann Out of You [SFM]", "sub": "音樂", "cat": "音樂", "media": "Ill_Make_a_Mann_Out_of_You_SFM.png", "url": "https://www.youtube.com/watch?v=z9-QaIvjtBw"}, {"id": 271, "title": "Minecraft Song ♪ \"I Am Believing\" a Minecraft CrazyCraft Parody", "sub": "音樂", "cat": "音樂", "media": "Minecraft_Song__I_Am_Believing_a_Minecraft_CrazyCraft_Parody.png", "url": "https://www.youtube.com/watch?v=Tp1mk8DsLuQ"}, {"id": 272, "title": "Jeff VS Slenderman [Light 'Em Up by Fall Out Boy] MV", "sub": "音樂", "cat": "音樂", "media": "Jeff_VS_Slenderman_Light_Em_Up_by_Fall_Out_Boy_MV.png", "url": "https://www.youtube.com/watch?v=adIoxaJHsBI"}, {"id": 273, "title": "Dead Island 2 | E3 Trailer 2014 | PS4", "sub": "音樂", "cat": "音樂", "media": "Dead_Island_2__E3_Trailer_2014__PS4.png", "url": "https://www.youtube.com/watch?v=AWFaj4IQ4ro"}, {"id": 274, "title": "PSY - GANGNAM STYLE(강남스타일) M/V", "sub": "音樂", "cat": "音樂", "media": "PSY_-_GANGNAM_STYLE(강남스타일)_MV.png", "url": "https://www.youtube.com/watch?v=9bZkp7q19f0"}, {"id": 275, "title": "Minecraft Hunger Games Song", "sub": "音樂", "cat": "音樂", "media": "Minecraft_Hunger_Games_Song.png", "url": "https://www.youtube.com/watch?v=_Ca12JSMN9E"}, {"id": 276, "title": "Don't Mine At Night\" - A Minecraft Parody of Katy Perry's Last Friday Night", "sub": "音樂", "cat": "音樂", "media": "Dont_Mine_At_Night.png", "url": "https://www.youtube.com/watch?v=X_XGxzMrq04"}, {"id": 277, "title": "Revenge\" - A Minecraft Parody of Usher's DJ Got Us Fallin' In Love", "sub": "音樂", "cat": "音樂", "media": "Revenge.png", "url": "https://www.youtube.com/watch?v=cPJUBQd-PNM"}, {"id": 278, "title": "Five Nights at Freddy's 1 Song - The Living Tombstone", "sub": "音樂", "cat": "音樂", "media": "Five_Nights_at_Freddys_1_Song.png", "url": "https://www.youtube.com/watch?v=l18A5BOTlzE"}, {"id": 279, "title": "\"Supernatural Mobs\" - A Minecraft Parody of Katy Perry's California Gurls", "sub": "音樂", "cat": "音樂", "media": "Supernatural_Mobs.png", "url": "https://www.youtube.com/watch?v=29fejX2UPoQ"}, {"id": 280, "title": "Dumb Ways to Die", "sub": "音樂", "cat": "音樂", "media": "Dumb_Ways_to_Die.png", "url": "https://www.youtube.com/watch?v=IJNR2EpS0jw"}, {"id": 281, "title": "Sans and Papyrus Song - An Undertale Rap by JT Music \"To The Bone\" [SFM]", "sub": "音樂", "cat": "音樂", "media": "Sans_and_Papyrus_Song.png", "url": "https://www.youtube.com/watch?v=6cx1WaoWQ34"}, {"id": 282, "title": "ITS RAINING TACOS! (Roblox Music Video)", "sub": "音樂", "cat": "音樂", "media": "ITS_RAINING_TACOS!.png", "url": "https://www.youtube.com/watch?v=fjR0uUKZCpY"}, {"id": 283, "title": "OMFG - Yeah", "sub": "音樂", "cat": "音樂", "media": "OMFG_-_Yeah.png", "url": "https://www.youtube.com/watch?v=6ulQgfqkvLY"}, {"id": 284, "title": "TheFatRat - Unity", "sub": "音樂", "cat": "音樂", "media": "TheFatRat_-_Unity.png", "url": "https://www.youtube.com/watch?v=n8X9_MgEdCg"}, {"id": 285, "title": "RAIDERS\" - MINECRAFT PARODY OF CLOSER BY THE CHAINSMOKERS", "sub": "音樂", "cat": "音樂", "media": "RAIDERS_-_MINECRAFT_PARODY.png", "url": "https://www.youtube.com/watch?v=SZhozuVAnIo"}, {"id": 286, "title": "Alan Walker - Faded", "sub": "音樂", "cat": "音樂", "media": "Faded.png", "url": "https://www.youtube.com/watch?v=60ItHLz5WEA"}, {"id": 287, "title": "2018年最火的英文歌曲", "sub": "音樂", "cat": "音樂", "media": "2018年最火的英文歌曲.png", "url": "https://www.youtube.com/watch?v=3VdPpp5Sbxk"}, {"id": 288, "title": "無畏向前", "sub": "音樂", "cat": "音樂", "media": "無畏向前.png", "url": "https://www.youtube.com/watch?v=MmdRQArMjqw"}, {"id": 289, "title": "Bendy and the Ink Machine", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Bendy_and_the_Ink_Machine.png", "url": "https://store.steampowered.com/app/622650/Bendy_and_the_Ink_Machine/"}, {"id": 290, "title": "Baldi's Basics", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Baldis_Basics.png", "url": "https://store.steampowered.com/app/1712830/Baldis_Basics_Classic_Remastered/"}, {"id": 291, "title": "Hello Neighbor", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Hello_Neighbor.png", "url": "https://store.steampowered.com/app/521890/Hello_Neighbor/"}, {"id": 292, "title": "Ice Scream", "sub": "Play商店系列", "cat": "遊戲", "media": "Ice_Scream.png", "url": "https://play.google.com/store/apps/details?id=com.keplerians.icescream"}, {"id": 293, "title": "Evil Nun", "sub": "Play商店系列", "cat": "遊戲", "media": "Evil_Nun.png", "url": "https://play.google.com/store/apps/details?id=com.keplerians.evilnun"}, {"id": 294, "title": "Ao Oni", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Ao_Oni.png", "url": "https://store.steampowered.com/app/2934190/Aooni/"}, {"id": 295, "title": "The Witch's House", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "The_Witchs_House.png", "url": "https://store.steampowered.com/app/885810/The_Witchs_House_MV/"}, {"id": 296, "title": "Yume Nikki", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Yume_Nikki.png", "url": "https://store.steampowered.com/app/650700/Yume_Nikki/"}, {"id": 297, "title": "Slender: The Arrival", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "SlenderThe_Arrival.png", "url": "https://store.steampowered.com/app/252330/Slender_The_Arrival/"}, {"id": 298, "title": "Dead by Daylight", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Dead_by_Daylight.png", "url": "https://store.steampowered.com/app/381210/Dead_by_Daylight/"}, {"id": 299, "title": "Outlast", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Outlast.png", "url": "https://store.steampowered.com/app/238320/Outlast/"}, {"id": 300, "title": "Doki Doki Literature Club Plus!", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Doki_Doki_Literature_Club_Plus!.png", "url": "https://store.steampowered.com/app/1388880/Doki_Doki_Literature_Club_Plus/"}, {"id": 301, "title": "Tattletail", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Tattletail.png", "url": "https://store.steampowered.com/app/568090/Tattletail/"}, {"id": 302, "title": "Sonc,Exe", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "SoncExe.png", "url": "https://www.youtube.com/results?search_query=Sonc%2CExe"}, {"id": 303, "title": "Slendytubbies3", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Slendytubbies3.png", "url": "https://www.youtube.com/results?search_query=Slendytubbies3"}, {"id": 304, "title": "Ib", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Ib.png", "url": "https://store.steampowered.com/app/1901370/Ib/"}, {"id": 305, "title": "Little Nightmares", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Little_Nightmares.png", "url": "https://store.steampowered.com/app/424840/Little_Nightmares/"}, {"id": 306, "title": "Poppy Playtime", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Poppy_Playtime.png", "url": "https://store.steampowered.com/app/1721470/Poppy_Playtime/"}, {"id": 307, "title": "Resident Evil", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Resident_Evil.png", "url": "https://store.steampowered.com/app/304240/Resident_Evil/"}, {"id": 308, "title": "劉德華 恭喜 發財", "sub": "迷因", "cat": "迷因", "media": "劉德華_恭喜_發財.png", "url": ""}, {"id": 309, "title": "火影忍者", "sub": "動漫瘋", "cat": "卡通動漫", "media": "火影忍者.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85"}, {"id": 310, "title": "航海王", "sub": "劇迷", "cat": "卡通動漫", "media": "航海王.webp", "url": "https://gmtv.app/search/-------------.html?wd=%E8%88%AA%E6%B5%B7%E7%8E%8B"}, {"id": 311, "title": "死神 BLEACH", "sub": "動漫瘋", "cat": "卡通動漫", "media": "死神_BLEACH.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E6%AD%BB%E7%A5%9E+BLEACH"}, {"id": 312, "title": "七龍珠", "sub": "劇迷", "cat": "卡通動漫", "media": "七龍珠.jpg", "url": "https://gmtv.app/search/-------------.html?wd=%E4%B8%83%E9%BE%8D%E7%8F%A0"}, {"id": 313, "title": "獵人 Hunter x Hunter", "sub": "動漫瘋", "cat": "卡通動漫", "media": "獵人_Hunter_x_Hunter.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E7%8D%B5%E4%BA%BA+Hunter+x+Hunter"}, {"id": 314, "title": "進擊的巨人", "sub": "動漫瘋", "cat": "卡通動漫", "media": "進擊的巨人.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E9%80%B2%E6%93%8A%E7%9A%84%E5%B7%A8%E4%BA%BA"}, {"id": 315, "title": "刀劍神域", "sub": "動漫瘋", "cat": "卡通動漫", "media": "刀劍神域.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E5%88%80%E5%8A%8D%E7%A5%9E%E5%9F%9F"}, {"id": 316, "title": "鬼滅之刃", "sub": "動漫瘋", "cat": "卡通動漫", "media": "鬼滅之刃.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E9%AC%BC%E6%BB%85%E4%B9%8B%E5%88%83"}, {"id": 317, "title": "排球少年！！", "sub": "動漫瘋", "cat": "卡通動漫", "media": "排球少年！！.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E6%8E%92%E7%90%83%E5%B0%91%E5%B9%B4%EF%BC%81%EF%BC%81"}, {"id": 318, "title": "我的英雄學院", "sub": "動漫瘋", "cat": "卡通動漫", "media": "我的英雄學院.png", "url": "https://ani.gamer.com.tw/search.php?keyword=%E6%88%91%E7%9A%84%E8%8B%B1%E9%9B%84%E5%AD%B8%E9%99%A2"}, {"id": 319, "title": "灌籃高手", "sub": "劇迷", "cat": "卡通動漫", "media": "灌籃高手.jpg", "url": "https://gmtv.app/search/-------------.html?wd=%E7%81%8C%E7%B1%83%E9%AB%98%E6%89%8B"}, {"id": 320, "title": "鋼之鍊金術師", "sub": "動漫瘋", "cat": "卡通動漫", "media": "鋼之鍊金術師.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E9%8B%BC%E4%B9%8B%E9%8D%8A%E9%87%91%E8%A1%93%E5%B8%AB"}, {"id": 321, "title": "暗殺教室", "sub": "動漫瘋", "cat": "卡通動漫", "media": "暗殺教室.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E6%9A%97%E6%AE%BA%E6%95%99%E5%AE%A4"}, {"id": 322, "title": "東京喰種", "sub": "動漫瘋", "cat": "卡通動漫", "media": "東京喰種.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E6%9D%B1%E4%BA%AC%E5%96%B0%E7%A8%AE"}, {"id": 323, "title": "一拳超人", "sub": "動漫瘋", "cat": "卡通動漫", "media": "一拳超人.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E4%B8%80%E6%8B%B3%E8%B6%85%E4%BA%BA"}, {"id": 324, "title": "關於我轉生變成史萊姆這檔事", "sub": "動漫瘋", "cat": "卡通動漫", "media": "關於我轉生變成史萊姆這檔事.jpg", "url": "https://ani.gamer.com.tw/search.php?keyword=%E9%97%9C%E6%96%BC%E6%88%91%E8%BD%89%E7%94%9F%E8%AE%8A%E6%88%90%E5%8F%B2%E8%90%8A%E5%A7%86%E9%80%99%E6%AA%94%E4%BA%8B"}, {"id": 325, "title": "動漫瘋平台照片", "sub": "動漫瘋", "cat": "卡通動漫", "media": "動漫瘋.png", "url": "https://ani.gamer.com.tw/"}, {"id": 326, "title": "劇迷平台照片", "sub": "劇迷", "cat": "卡通動漫", "media": "劇迷.png", "url": "https://gmtv.app/type/4.html"}, {"id": 327, "title": "My Ordinary Life-The Living Tombstone", "sub": "音樂", "cat": "音樂", "media": "My_Ordinary_Life-The_Living_Tombstone.png", "url": "https://www.youtube.com/watch?v=9Zj0JOHJR-s"}, {"id": 328, "title": "PPAP Pen-Pineapple-Apple-Pen Official", "sub": "音樂", "cat": "音樂", "media": "PPAP_Pen-Pineapple.png", "url": "https://www.youtube.com/watch?v=0E00Zuayv9Q"}, {"id": 329, "title": "楓之谷", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "楓之谷.png", "url": "https://maplestory.beanfun.com/main"}, {"id": 330, "title": "Warframe", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Warframe.png", "url": "https://store.steampowered.com/app/230410/Warframe/"}, {"id": 331, "title": "Gears of War: E-Day", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Gears_of_War_E-Day.png", "url": "https://store.steampowered.com/app/3010850/Gears_of_War_EDay/"}, {"id": 332, "title": "Garry's Mod", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Garrys_Mod.png", "url": "https://store.steampowered.com/app/4000/Garrys_Mod/"}, {"id": 333, "title": "Street Fighter", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Street_Fighter.png", "url": "https://store.steampowered.com/curator/34053640/"}, {"id": 334, "title": "星海爭霸", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "星海爭霸.png", "url": "https://tw.shop.battle.net/zh-tw"}, {"id": 335, "title": "無敵鐵金剛", "sub": "劇迷", "cat": "卡通動漫", "media": "無敵鐵金剛.webp", "url": "https://gmtv.app/search/-------------.html?wd=%E7%84%A1%E6%95%B5%E9%90%B5%E9%87%91%E5%89%9B"}, {"id": 336, "title": "足球小將", "sub": "劇迷", "cat": "卡通動漫", "media": "足球小將.jpg", "url": "https://gmtv.app/search/-------------.html?wd=%E8%B6%B3%E7%90%83%E5%B0%8F%E5%B0%87"}, {"id": 337, "title": "機動戰士鋼彈", "sub": "動漫瘋", "cat": "卡通動漫", "media": "機動戰士鋼彈.png", "url": "https://ani.gamer.com.tw/search.php?keyword=%E6%A9%9F%E5%8B%95%E6%88%B0%E5%A3%AB%E9%8B%BC%E5%BD%88"}, {"id": 338, "title": "烘培王", "sub": "bilibili", "cat": "卡通動漫", "media": "烘培王.jpg", "url": "https://www.bilibili.com/video/BV1rx411V7wX/"}, {"id": 339, "title": "傑克武士", "sub": "卡通頻道", "cat": "卡通動漫", "media": "傑克武士.jpg", "url": ""}, {"id": 340, "title": "拼命郎約翰尼", "sub": "卡通頻道", "cat": "卡通動漫", "media": "拼命郎約翰尼.jpg", "url": ""}, {"id": 341, "title": "雞與牛", "sub": "卡通頻道", "cat": "卡通動漫", "media": "雞與牛.jpg", "url": ""}, {"id": 342, "title": "孤島生存大亂鬥", "sub": "卡通頻道", "cat": "卡通動漫", "media": "孤島生存大亂鬥.jpg", "url": ""}, {"id": 343, "title": "親親麻吉", "sub": "卡通頻道", "cat": "卡通動漫", "media": "親親麻吉.webp", "url": ""}, {"id": 344, "title": "決戰少林", "sub": "卡通頻道", "cat": "卡通動漫", "media": "決戰少林.jpg", "url": ""}, {"id": 345, "title": "樂一通", "sub": "卡通頻道", "cat": "卡通動漫", "media": "樂一通.jpg", "url": ""}, {"id": 346, "title": "摩登原始人", "sub": "卡通頻道", "cat": "卡通動漫", "media": "摩登原始人.jpg", "url": ""}, {"id": 347, "title": "大力水手", "sub": "卡通頻道", "cat": "卡通動漫", "media": "大力水手.jpg", "url": ""}, {"id": 348, "title": "變身國王上學記", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "變身國王上學記.webp", "url": ""}, {"id": 349, "title": "七寶", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "七寶.jpg", "url": ""}, {"id": 350, "title": "淘氣法老王", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "淘氣法老王.webp", "url": ""}, {"id": 351, "title": "萬能阿曼", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "萬能阿曼.jpg", "url": ""}, {"id": 352, "title": "校園搞怪王", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "校園搞怪王.jpg", "url": ""}, {"id": 353, "title": "怪醫黑傑克", "sub": "Momo電視台", "cat": "卡通動漫", "media": "怪醫黑傑克.webp", "url": ""}, {"id": 354, "title": "名犬萊西", "sub": "Momo電視台", "cat": "卡通動漫", "media": "名犬萊西.jpg", "url": ""}, {"id": 355, "title": "布布恰恰", "sub": "Momo電視台", "cat": "卡通動漫", "media": "布布恰恰.jpg", "url": ""}, {"id": 356, "title": "丸少爺", "sub": "Momo電視台", "cat": "卡通動漫", "media": "丸少爺.webp", "url": ""}, {"id": 357, "title": "建築師巴布", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "建築師巴布.webp", "url": ""}, {"id": 358, "title": "變形金剛", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "變形金剛.jpg", "url": ""}, {"id": 359, "title": "家有賤狗", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "家有賤狗.jpg", "url": ""}, {"id": 360, "title": "史努比", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "史努比.jpg", "url": ""}, {"id": 361, "title": "酷狗寶貝", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "酷狗寶貝.jpg", "url": ""}, {"id": 362, "title": "怪博士與機器娃娃", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "怪博士與機器娃娃.jpg", "url": ""}, {"id": 363, "title": "怪物小王子", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "怪物小王子.jpg", "url": ""}, {"id": 364, "title": "魔法阿嬤", "sub": "bilibili", "cat": "卡通動漫", "media": "魔法阿嬤.jpg", "url": "https://www.bilibili.com/video/BV12P8xz6EwY/"}, {"id": 365, "title": "bilibili平台照片", "sub": "bilibili", "cat": "卡通動漫", "media": "bilibili.png", "url": "https://www.bilibili.com/"}, {"id": 366, "title": "假面騎士系列", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "假面騎士系列.png", "url": ""}, {"id": 367, "title": "超級戰隊系列", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "超級戰隊系列.png", "url": ""}, {"id": 368, "title": "啄木鳥伍迪", "sub": "卡通頻道", "cat": "卡通動漫", "media": "啄木鳥伍迪.png", "url": ""}, {"id": 369, "title": "迪士尼公主系列", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "迪士尼公主系列.png, 迪士尼公主系列2.jpg", "url": ""}, {"id": 370, "title": "MiSide", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "MiSide.png", "url": "https://store.steampowered.com/app/2527500/MiSide/"}, {"id": 371, "title": "惡魔獵人系列", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Devil_May_Cry_5.png", "url": "https://store.steampowered.com/app/601150/Devil_May_Cry_5/"}, {"id": 372, "title": "米哈遊系列", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "米哈遊系列.png", "url": "https://www.mihoyo.com/"}, {"id": 373, "title": "hololive production", "sub": "vtuber公司", "cat": "實況主與創作者", "media": "hololive.png", "url": "https://www.youtube.com/@hololive"}, {"id": 374, "title": "NIJISANJI", "sub": "vtuber公司", "cat": "實況主與創作者", "media": "NIJISANJI.png", "url": "https://www.youtube.com/@nijisanji"}, {"id": 375, "title": "VSPO!", "sub": "vtuber公司", "cat": "實況主與創作者", "media": "VSPO!.png", "url": "https://vspo.jp/en/"}, {"id": 376, "title": "英雄聯盟", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "英雄聯盟.jpg", "url": "https://www.leagueoflegends.com/zh-tw/"}, {"id": 377, "title": "Terraria", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Terraria.png", "url": "https://store.steampowered.com/app/105600/Terraria/"}, {"id": 378, "title": "辛普森家庭", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "辛普森家庭.jpg", "url": ""}, {"id": 379, "title": "蓋酷家庭", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "蓋酷家庭.jpg", "url": ""}, {"id": 380, "title": "瑞克和莫蒂", "sub": "劇迷", "cat": "卡通動漫", "media": "瑞克和莫蒂.jpg", "url": "https://gmtv.app/search/-------------.html?wd=%E7%91%9E%E5%85%8B%E5%92%8C%E8%8E%AB%E8%92%82"}, {"id": 381, "title": "鱷魚小頑皮愛洗澡", "sub": "Play商店系列", "cat": "遊戲", "media": "鱷魚小頑皮愛洗澡.png", "url": "https://play.google.com/store/apps/details?id=com.disney.wheresmywater2_goo"}, {"id": 382, "title": "Zombie Tsunami", "sub": "Play商店系列", "cat": "遊戲", "media": "Zombie_Tsunami.png", "url": "https://play.google.com/store/apps/details?id=net.mobigame.zombietsunami"}, {"id": 383, "title": "我的湯姆貓", "sub": "Play商店系列", "cat": "遊戲", "media": "我的湯姆貓.png", "url": "https://play.google.com/store/apps/details?id=com.outfit7.mytalkingtomfree"}, {"id": 384, "title": "Bad Piggies", "sub": "Play商店系列", "cat": "遊戲", "media": "Bad_Piggies.png", "url": "https://play.google.com/store/apps/details?id=com.rovio.BadPiggies"}, {"id": 385, "title": "Angry Birds for Automotive", "sub": "Play商店系列", "cat": "遊戲", "media": "Angry_Birds_for_Automotive.png", "url": "https://play.google.com/store/apps/details?id=com.rovio.abaaos"}, {"id": 386, "title": "Angry Birds Transformers", "sub": "Play商店系列", "cat": "遊戲", "media": "Angry_Birds_Transformers.png", "url": "https://play.google.com/store/apps/details?id=com.rovio.angrybirdstransformers"}, {"id": 387, "title": "Zach King", "sub": "外國實況主", "cat": "實況主與創作者", "media": "Zach_King.png", "url": "https://www.youtube.com/@ZachKing/featured"}, {"id": 388, "title": "森零", "sub": "遊戲實況", "cat": "實況主與創作者", "media": "森零.png", "url": "https://www.youtube.com/@forest_0/featured"}, {"id": 389, "title": "南方四賤客", "sub": "YouTube", "cat": "卡通動漫", "media": "南方四賤客.webp", "url": "https://www.youtube.com/results?search_query=%E5%8D%97%E6%96%B9%E5%9B%9B%E8%B3%A4%E5%AE%A2"}, {"id": 390, "title": "加菲貓", "sub": "卡通頻道", "cat": "卡通動漫", "media": "加菲貓.webp", "url": ""}, {"id": 391, "title": "旋風忍者go", "sub": "卡通頻道", "cat": "卡通動漫", "media": "旋風忍者go.jpg", "url": ""}, {"id": 392, "title": "天線寶寶", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "天線寶寶.jpg", "url": ""}, {"id": 393, "title": "宮崎 駿 作品", "sub": "宮崎 駿 作品", "cat": "卡通動漫", "media": "宮崎_駿_作品.png", "url": "https://zh.wikipedia.org/zh-tw/%E5%AE%AE%E5%B4%8E%E9%AA%8F"}, {"id": 394, "title": "經典恐怖遊戲", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "經典都市傳說.png", "url": "https://play.google.com/store/games"}, {"id": 395, "title": "♪ \"Through The Night\" - A Minecraft Original Music Video / Song ♪", "sub": "音樂", "cat": "音樂", "media": "_Through_The_Night_-_A_Minecraft_Original_Music_Video__Song_.png", "url": "https://www.youtube.com/watch?v=eQlsmfirpbA"}, {"id": 396, "title": "忍者好小子", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "忍者好小子.png", "url": ""}, {"id": 397, "title": "我的青少年機器人時代", "sub": "尼克兒童頻道", "cat": "卡通動漫", "media": "我的青少年機器人時代.jpg", "url": ""}, {"id": 398, "title": "馬達加斯加的企鵝", "sub": "尼克兒童頻道", "cat": "卡通動漫", "media": "馬達加斯加的企鵝.jpg", "url": ""}, {"id": 399, "title": "瘋狂兔子：入侵", "sub": "尼克兒童頻道", "cat": "卡通動漫", "media": "瘋狂兔子：入侵.jpg", "url": ""}, {"id": 400, "title": "忍者龜", "sub": "Momo電視台", "cat": "卡通動漫", "media": "忍者龜.jpg", "url": ""}, {"id": 401, "title": "勞德之家", "sub": "尼克兒童頻道", "cat": "卡通動漫", "media": "勞德之家.jpg", "url": ""}, {"id": 402, "title": "功夫熊貓之至尊傳奇", "sub": "Momo電視台", "cat": "卡通動漫", "media": "功夫熊貓之至尊傳奇.jpg", "url": ""}, {"id": 403, "title": "逗逗蟲", "sub": "YouTube", "cat": "卡通動漫", "media": "逗逗蟲.jpg", "url": "https://www.youtube.com/results?sp=mAEB&search_query=%E9%80%97%E9%80%97%E8%9F%B2"}, {"id": 404, "title": "玩具總動員系列", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "玩具總動員系列.webp", "url": ""}, {"id": 405, "title": "瑪莎與熊", "sub": "Momo電視台", "cat": "卡通動漫", "media": "瑪莎與熊.webp", "url": ""}, {"id": 406, "title": "淘氣小企鵝", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "淘氣小企鵝.jpg", "url": ""}, {"id": 407, "title": "藍色小精靈", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "藍色小精靈.jpg", "url": ""}, {"id": 408, "title": "大砲與小惡魔", "sub": "卡通頻道", "cat": "卡通動漫", "media": "大砲與小惡魔.jpg", "url": ""}, {"id": 409, "title": "兔古拉", "sub": "卡通頻道", "cat": "卡通動漫", "media": "兔古拉.webp", "url": "https://www.bilibili.com/zh-Hant/video/BV1bN4y1V7zA/"}, {"id": 410, "title": "OK K.O.! 成為英雄吧", "sub": "卡通頻道", "cat": "卡通動漫", "media": "OK_K.O.!_成為英雄吧.jpg", "url": ""}, {"id": 411, "title": "真心喵英雄", "sub": "卡通頻道", "cat": "卡通動漫", "media": "真心喵英雄.webp", "url": ""}, {"id": 412, "title": "幻影丹尼", "sub": "尼克兒童頻道", "cat": "卡通動漫", "media": "幻影丹尼.webp", "url": ""}, {"id": 413, "title": "米羅的莫非命運", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "米羅的莫非命運.jpg", "url": ""}, {"id": 414, "title": "星際漫步", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "星際漫步.jpg", "url": ""}, {"id": 415, "title": "格林一家進城趣", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "格林一家進城趣.webp", "url": ""}, {"id": 416, "title": "蛙！小安的奇幻之旅", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "蛙！小安的奇幻之旅.webp", "url": ""}, {"id": 417, "title": "花園牆外", "sub": "卡通頻道", "cat": "卡通動漫", "media": "花園牆外.jpeg", "url": ""}, {"id": 418, "title": "唐老鴨俱樂部", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "唐老鴨俱樂部.jpg", "url": ""}, {"id": 419, "title": "獨角貓", "sub": "卡通頻道", "cat": "卡通動漫", "media": "獨角貓.jpg", "url": ""}, {"id": 420, "title": "奇寶萌兵", "sub": "東森幼幼台", "cat": "卡通動漫", "media": "奇寶萌兵.jpg", "url": ""}, {"id": 421, "title": "神劍變變變", "sub": "卡通頻道", "cat": "卡通動漫", "media": "神劍變變變.jpg", "url": ""}, {"id": 422, "title": "鯊魚哥和美人魚", "sub": "迪士尼頻道", "cat": "卡通動漫", "media": "鯊魚哥和美人魚.jpg", "url": ""}, {"id": 423, "title": "Cuphead", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Cuphead.png", "url": "https://store.steampowered.com/app/268910/Cuphead/"}, {"id": 424, "title": "YouTube平台照片", "sub": "YouTube", "cat": "卡通動漫", "media": "YouTube.png", "url": "https://www.youtube.com/"}, {"id": 425, "title": "尼克兒童平台照片", "sub": "尼克兒童頻道", "cat": "卡通動漫", "media": "尼克兒童頻道.jpg", "url": "https://www.google.com/search?q=%E5%B0%BC%E5%85%8B%E5%85%92%E7%AB%A5%E9%A0%BB%E9%81%93"}, {"id": 426, "title": "榮耀戰魂", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "榮耀戰魂.png", "url": "https://store.steampowered.com/app/304390/"}, {"id": 427, "title": "快打旋風系列", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "快打旋風系列.jpg", "url": "https://store.steampowered.com/curator/34053640"}, {"id": 428, "title": "星海爭霸", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "星海爭霸.webp", "url": "https://starcraft2.blizzard.com/zh-tw/"}, {"id": 429, "title": "魔獸世界", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "魔獸世界.jpg", "url": "https://worldofwarcraft.blizzard.com/zh-tw/"}, {"id": 430, "title": "天堂遊戲", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "天堂.png", "url": "https://www.lineageclassic.tw/zh-tw/promo/pre_download"}, {"id": 431, "title": "魔獸爭霸3", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "魔獸爭霸3.jpg", "url": "https://warcraft3.blizzard.com/zh-tw/"}, {"id": 432, "title": "爐石戰記", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "爐石戰記.jpg", "url": "https://hearthstone.blizzard.com/zh-tw"}, {"id": 433, "title": "神魔之塔", "sub": "Play商店系列", "cat": "遊戲", "media": "神魔之塔.png", "url": "https://play.google.com/store/apps/details?id=com.madhead.tos.zh"}, {"id": 434, "title": "侏罗纪世界", "sub": "Play商店系列", "cat": "遊戲", "media": "侏罗纪世界.png", "url": "https://play.google.com/store/apps/details?id=com.ludia.jurassicworld"}, {"id": 435, "title": "Portal", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Portal.png", "url": "https://store.steampowered.com/app/400/Portal/"}, {"id": 436, "title": "Half-Life", "sub": "電腦手機遊戲系列", "cat": "遊戲", "media": "Half-Life.png", "url": "https://store.steampowered.com/app/70/HalfLife/"}, {"id": 437, "title": "SCP系列平台照片", "sub": "SCP系列", "cat": "SCP系列", "media": "SCP系列平台照片.png", "url": "https://scp-zh-tr.wikidot.com/scp-series"}, {"id": 438, "title": "scp CLASS-D", "sub": "SCP系列", "cat": "SCP系列", "media": "scp_CLASS-D.png", "url": ""}, {"id": 439, "title": "scp Security Department", "sub": "SCP系列", "cat": "SCP系列", "media": "scp_Security_Department.png", "url": ""}, {"id": 440, "title": "scp RESEARCHERS", "sub": "SCP系列", "cat": "SCP系列", "media": "scp_RESEARCHERS.png", "url": ""}, {"id": 441, "title": "scp CHAOS INSURGENCY", "sub": "SCP系列", "cat": "SCP系列", "media": "scp_CHAOS_INSURGENCY.png", "url": ""}, {"id": 442, "title": "SCP-049", "sub": "SCP系列", "cat": "SCP系列", "media": "SCP-049.png", "url": ""}, {"id": 443, "title": "SCP-106", "sub": "SCP系列", "cat": "SCP系列", "media": "SCP-106.png", "url": ""}, {"id": 444, "title": "SCP-173", "sub": "SCP系列", "cat": "SCP系列", "media": "SCP-173.png", "url": ""}, {"id": 445, "title": "SCP-035", "sub": "SCP系列", "cat": "SCP系列", "media": "SCP-035.png", "url": ""}, {"id": 446, "title": "SCP-096", "sub": "SCP系列", "cat": "SCP系列", "media": "SCP-096.png", "url": ""}, {"id": 447, "title": "SCP-682", "sub": "SCP系列", "cat": "SCP系列", "media": "SCP-682.png", "url": ""}, {"id": 448, "title": "SCP-3008", "sub": "SCP系列", "cat": "SCP系列", "media": "SCP-3008.png", "url": ""}, {"id": 449, "title": "SCP-999", "sub": "SCP系列", "cat": "SCP系列", "media": "SCP-999.png", "url": ""}];
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const INTRO_KEY = 'tt_self_intro_v3';
+    const introEl = document.getElementById('selfIntroInput');
+    const introBadge = document.getElementById('introSavedBadge');
+    const savedIntro = localStorage.getItem(INTRO_KEY);
+    if (savedIntro !== null) introEl.value = savedIntro;
+    introEl.addEventListener('input', () => {
+      try {
+        localStorage.setItem(INTRO_KEY, introEl.value);
+        introBadge.textContent = '已自動儲存';
+      } catch (_) {
+        introBadge.textContent = '儲存空間受限';
+      }
+    });
+
+    document.getElementById('bgUploadInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const img = document.getElementById('heroBgImg');
+      img.src = URL.createObjectURL(f);
+      img.style.display = 'block';
+      showToast('已替換上方桌布');
+    });
+
+    let currentCat = '全部';
+    let currentSub = '全部';
+    let currentQuery = '';
+    let currentView = 'shelf';
+    let activeBookId = null;
+    let spreadIndex = 0;
+    let lightsOn = true;
+    const imageMap = new Map();
+    const imageAliasMap = new Map();
+    const matchedIds = new Set();
+
+    function normalizeKey(name) {
+      try { name = decodeURIComponent(name); } catch (_) {}
+      return String(name || '')
+        .normalize('NFKC')
+        .toLowerCase()
+        .replace(/\.[^.]+$/, '')
+        .replace(/[\s_—–-]+/g, '')
+        .trim();
+    }
+
+    function getMediaCandidates(item) {
+      const list = [];
+      if (item.media) {
+        for (const raw of String(item.media).split(',')) {
+          const clean = raw.trim();
+          if (clean) list.push(clean);
+        }
+      }
+      if (item.title) list.push(item.title);
+      return list;
+    }
+
+    const GITHUB_SUB_BASES = {
+      '紅白機系列': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/f9038b93b880e2762b6d6e0208abd839d4e3c767/%E7%B4%85%E7%99%BD%E6%A9%9F%E7%B3%BB%E5%88%97/',
+      'bilibili': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/be4aa31aa862459b87c0c4ac44fc97fac67ccb30/bilibili/',
+      'Minecraft實況主': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/2dcac7c1893e51044afb72c0e844ca3df74face1/Minecraft%E5%AF%A6%E6%B3%81%E4%B8%BB/',
+      'Momo電視台': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/f4247832edba730d256fa418a56a0361c26a771f/Momo%E9%9B%BB%E8%A6%96%E5%8F%B0/',
+      'Play商店系列': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/6e8a2796946dcdbd7488b437f896d94478bae0e1/Play%E5%95%86%E5%BA%97%E7%B3%BB%E5%88%97/',
+      '卡通頻道': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/884a91206692a2c2dc31bf175b8e6c14ab989bce/%E5%8D%A1%E9%80%9A%E9%A0%91%E9%81%93/',
+      '迪士尼頻道': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/3de777b333bd8bc196a09c3445f70f144bdf901a/%E8%BF%AA%E5%A3%AB%E5%B0%BC%E9%A0%91%E9%81%93/',
+      '東森幼幼台': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/a070835c351a13a944cacad28839ef0e982fc8e6/%E6%9D%B1%E6%A3%AE%E5%B9%BC%E5%B9%BC%E5%8F%B0/',
+      '尼克兒童頻道': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/c54462f59ed103f9304329c253940242fe8f66d6/%E5%B0%BC%E5%85%8B%E5%85%92%E7%AB%A5%E9%A0%91%E9%81%93/',
+      '音樂': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/59344293a810d9bbad11d0fbb1871b319441dc6e/%E9%9F%B3%E6%A8%82/',
+      '動漫瘋': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/139f93a24985d3506c54946fa4e0efaa4d552b79/%E5%8B%95%E6%BC%AB%E7%98%8B/',
+      '劇迷': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/8f1d2e7409ccdd78dbd1b75e88774c55bdcaf12c/%E5%8A%87%E8%BF%B7/',
+      'YouTube': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/1aff465a4b0d62d6eb7ffc28cad87575a5b669ce/YouTube/',
+      '遊戲實況': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/8806cfd58e386295fcccceedd05f38256833ae52/%E9%81%8A%E6%88%B2%E5%AF%A6%E6%B3%81/',
+      '搞笑和講解實況主': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/907af1f1e2c0d033071a76071518ea99a6343e13/%E6%90%9E%E7%AC%91%E5%92%8C%E8%AC%9B%E8%A7%A3%E5%AF%A6%E6%B3%81%E4%B8%BB/',
+      '圖文作家': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/3e1bc0b07b9f6ef4c24523128d4f4ca972db9553/%E5%9C%96%E6%96%87%E4%BD%9C%E5%AE%B6/',
+      '外國實況主': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/4340085044a48c044e82aa8f683d8aa0c190e6f5/%E5%A4%96%E5%9C%8B%E5%AF%A6%E6%B3%81%E4%B8%BB/',
+      'vtuber公司': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/e767f69722de30dc20ab55823711bee86d60cb61/vtuber%E5%85%AC%E5%8F%B8/',
+      '遊戲天堂系列': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/0973f0c25c5c2ff49c4c71b3680d1042ceb4f3f4/%E9%81%8A%E6%88%B2%E5%A4%A9%E5%A0%82%E7%B3%BB%E5%88%97/',
+      '.io系列': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/094d0fe74e9d185bdb52d51621785eb47c349a2d/io%E7%B3%BB%E5%88%97/',
+      '電腦手機遊戲系列': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/09aa4d2a6bbc5357b6db448d4c0f7af4beb47b10/%E9%9B%BB%E8%85%A6%E6%89%8B%E6%A9%9F%E9%81%8A%E6%88%B2%E7%B3%BB%E5%88%97/',
+      '宮崎 駿 作品': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/84e4be7a0fc68f9cab9915b1f87d4931191303ac/%E5%AE%AE%E5%B4%8E%20%E9%A7%BF%20%E4%BD%9C%E5%93%81/',
+      '迷因': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/63e0797a3f313b724cd8c6f9c7222b9ca1bbe463/%E8%BF%B7%E5%9B%A0/',
+      'SCP系列': 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/7c1894c9772792a093ebeca6dc96c99a10f1b667/SCP%E7%B3%BB%E5%88%972.0/'
+    };
+
+    function getGithubSubUrl(item, branchFallback = false) {
+      const sub = (item && item.sub || '').trim();
+      const base = GITHUB_SUB_BASES[sub];
+      if (!base) return '';
+      const firstMedia = getMediaCandidates(item)[0];
+      if (!firstMedia) return '';
+      if (branchFallback) {
+        const folder = sub === 'SCP系列' ? 'SCP%E7%B3%BB%E5%88%972.0' : encodeURIComponent(sub);
+        return `https://raw.githubusercontent.com/aa0987885562-rgb/TT/refs/heads/main/${folder}/${encodeURIComponent(firstMedia)}`;
+      }
+      return base + encodeURIComponent(firstMedia);
+    }
+
+    function buildKeyVariants(name) {
+      try { name = decodeURIComponent(name); } catch (_) {}
+      const raw = String(name || '').normalize('NFKC').toLowerCase().replace(/\.[^.]+$/, '').trim();
+      if (!raw) return [];
+      const compact = raw.replace(/[\s_—–-]+/g, '');
+      const spaceNorm = raw.replace(/[_—–-]+/g, ' ').replace(/\s+/g, ' ').trim();
+      const dashNorm = spaceNorm.replace(/\s+/g, '-');
+      return Array.from(new Set([raw, compact, spaceNorm, dashNorm].filter(Boolean)));
+    }
+
+    function getLocalMappedUrl(candidates) {
+      for (const c of candidates) {
+        const key = normalizeKey(c);
+        if (key && imageMap.has(key)) return imageMap.get(key);
+        for (const v of buildKeyVariants(c)) {
+          if (imageMap.has(v)) return imageMap.get(v);
+          if (imageAliasMap.has(v)) return imageAliasMap.get(v);
+        }
+      }
+      return '';
+    }
+
+    const GITHUB_OVERRIDE_URLS = {
+      83: 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/b74b6f2564ad535bc13b85f28658ead8d0aa3261/%E6%96%B0%E5%A2%9E%E8%B3%87%E6%96%99%E5%A4%BE/%E5%86%92%E9%9A%AA%E5%B3%B6.png',
+      409: 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/b74b6f2564ad535bc13b85f28658ead8d0aa3261/%E6%96%B0%E5%A2%9E%E8%B3%87%E6%96%99%E5%A4%BE/%E5%85%94%E5%8F%A4%E6%8B%89.webp',
+      437: 'https://raw.githubusercontent.com/aa0987885562-rgb/TT/b74b6f2564ad535bc13b85f28658ead8d0aa3261/%E6%96%B0%E5%A2%9E%E8%B3%87%E6%96%99%E5%A4%BE/SCP%E7%B3%BB%E5%88%97%E5%B9%B3%E5%8F%B0%E7%85%A7%E7%89%87.png'
+    };
+
+    function getImageUrl(item) {
+      if (item && GITHUB_OVERRIDE_URLS[item.id]) return GITHUB_OVERRIDE_URLS[item.id];
+      const candidates = getMediaCandidates(item);
+      const localUrl = getLocalMappedUrl(candidates);
+      if (localUrl) return localUrl;
+
+      const ghUrl = getGithubSubUrl(item, false);
+      if (ghUrl) return ghUrl;
+
+      const ghMainUrl = getGithubSubUrl(item, true);
+      if (ghMainUrl) return ghMainUrl;
+
+      const firstMedia = candidates[0];
+      return firstMedia ? './images/' + encodeURIComponent(firstMedia) : '';
+    }
+
+    function buildFallbackQueue(item) {
+      const candidates = getMediaCandidates(item);
+      const queue = [];
+      const seen = new Set();
+      const pushUrl = (u) => {
+        if (!u || seen.has(u)) return;
+        seen.add(u);
+        queue.push(u);
+      };
+      if (item && GITHUB_OVERRIDE_URLS[item.id]) pushUrl(GITHUB_OVERRIDE_URLS[item.id]);
+
+      const localUrl = getLocalMappedUrl(candidates);
+      if (localUrl) pushUrl(localUrl);
+
+      const sub = (item?.sub || '').trim();
+      const exts = ['png', 'jpg', 'jpeg', 'webp'];
+
+      // 1. 優先嘗試 GitHub 各子資料夾與分支備援
+      const ghCommitUrl = getGithubSubUrl(item, false);
+      if (ghCommitUrl) pushUrl(ghCommitUrl);
+      const ghBranchUrl = getGithubSubUrl(item, true);
+      if (ghBranchUrl) pushUrl(ghBranchUrl);
+
+      for (const raw of candidates) {
+        const clean = raw.trim();
+        const stem = clean.replace(/\.[^.]+$/, '');
+        const extMatch = clean.match(/\.[^.]+$/);
+        const origExt = extMatch ? extMatch[0] : '.png';
+
+        if (sub) {
+          const folder = sub === 'SCP系列' ? 'SCP%E7%B3%BB%E5%88%972.0' : encodeURIComponent(sub);
+          const base = GITHUB_SUB_BASES[sub];
+          if (base) {
+            pushUrl(base + encodeURIComponent(clean));
+            pushUrl(base + encodeURIComponent(stem.replace(/_/g, ' ') + origExt));
+          }
+          pushUrl(`https://raw.githubusercontent.com/aa0987885562-rgb/TT/refs/heads/main/${folder}/${encodeURIComponent(clean)}`);
+          if (stem) {
+            for (const ext of exts) {
+              pushUrl(`https://raw.githubusercontent.com/aa0987885562-rgb/TT/refs/heads/main/${folder}/${encodeURIComponent(stem + '.' + ext)}`);
+              pushUrl(`https://raw.githubusercontent.com/aa0987885562-rgb/TT/refs/heads/main/${encodeURIComponent(sub)}/${encodeURIComponent(stem + '.' + ext)}`);
+            }
+          }
+        }
+      }
+
+      // 2. 最後才走本機 ./images/ 離線備援
+      for (const raw of candidates) {
+        const clean = raw.trim();
+        const stem = clean.replace(/\.[^.]+$/, '');
+        const extMatch = clean.match(/\.[^.]+$/);
+        const origExt = extMatch ? extMatch[0] : '.png';
+        const variants = Array.from(new Set([
+          clean,
+          stem.replace(/_/g, ' ') + origExt,
+          stem.replace(/\s+/g, '_') + origExt
+        ]));
+
+        for (const v of variants) {
+          pushUrl('./images/' + encodeURIComponent(v));
+        }
+        if (stem) {
+          for (const ext of exts) {
+            pushUrl(`./images/${encodeURIComponent(stem)}.${ext}`);
+            pushUrl(`./images/${encodeURIComponent(stem.replace(/_/g, ' '))}.${ext}`);
+          }
+        }
+      }
+      return queue;
+    }
+
+    function recomputeMatches() {
+      matchedIds.clear();
+      if (!imageMap.size) return;
+      for (const item of MEMORIES_DATA) {
+        const ok = getMediaCandidates(item).some(c => {
+          const key = normalizeKey(c);
+          return key && imageMap.has(key);
+        });
+        if (ok) matchedIds.add(item.id);
+      }
+      document.getElementById('unmatchedCount').textContent = String(MEMORIES_DATA.length - matchedIds.size);
+    }
+
+    function populateSubFilter() {
+      const sel = document.getElementById('subFilter');
+      const pool = currentCat === '全部' ? MEMORIES_DATA : MEMORIES_DATA.filter(x => x.cat === currentCat);
+      const subs = Array.from(new Set(pool.map(x => (x.sub || '').trim()).filter(Boolean)));
+      sel.innerHTML = `<option value="全部">全部子標籤 (${subs.length})</option>` +
+        subs.map(s => `<option value="${escapeHtml(s)}" ${s === currentSub ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('');
+      if (currentSub !== '全部' && !subs.includes(currentSub)) currentSub = '全部';
+      sel.value = currentSub;
+    }
+
+    function filteredBooks() {
+      const q = currentQuery.trim().toLowerCase();
+      return MEMORIES_DATA.filter(item => {
+        if (currentCat !== '全部' && item.cat !== currentCat) return false;
+        if (currentSub !== '全部' && (item.sub || '').trim() !== currentSub) return false;
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          (item.sub || '').toLowerCase().includes(q) ||
+          (item.url || '').toLowerCase().includes(q) ||
+          String(item.id).includes(q)
+        );
+      });
+    }
+
+    function renderFilters() {
+      const cats = ['全部', '遊戲', '卡通動漫', '實況主與創作者', '音樂', 'SCP系列', '迷因'];
+      const el = document.getElementById('categoryFilters');
+      el.innerHTML = cats.map(c => {
+        const count = c === '全部' ? MEMORIES_DATA.length : MEMORIES_DATA.filter(x => x.cat === c).length;
+        return `<button class="chip ${c === currentCat ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)} (${count})</button>`;
+      }).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          currentCat = btn.dataset.cat;
+          currentSub = '全部';
+          populateSubFilter();
+          renderFilters();
+          renderLibrary();
+        };
+      });
+    }
+
+    function renderLibrary() {
+      const list = filteredBooks();
+      document.getElementById('countText').textContent = `顯示 ${list.length} / ${MEMORIES_DATA.length} 筆紀錄`;
+      const shelf = document.getElementById('shelfView');
+      const grid = document.getElementById('gridView');
+
+      if (currentView === 'shelf') {
+        shelf.style.display = 'flex';
+        grid.style.display = 'none';
+        shelf.innerHTML = list.map(item => {
+          const color = getBookColor(item);
+          const missingClass = (imageMap.size && !matchedIds.has(item.id)) ? 'missing-img' : '';
+          return `<button class="spine ${missingClass}" style="background:${color}" data-id="${item.id}" title="#${String(item.id).padStart(3,'0')} ${escapeHtml(item.title)}">
+            <span>#${String(item.id).padStart(3,'0')}</span>
+            <span>${escapeHtml(item.title)}</span>
+          </button>`;
+        }).join('');
+        shelf.querySelectorAll('.spine').forEach(el => {
+          el.onclick = () => open3DBook(Number(el.dataset.id));
+        });
+      } else {
+        shelf.style.display = 'none';
+        grid.style.display = 'grid';
+        grid.innerHTML = list.map(item => {
+          const url = getImageUrl(item);
+          return `<div class="bcard" data-id="${item.id}">
+            <div class="bthumb"><img src="${url}" alt="${escapeHtml(item.title)}" loading="lazy" /></div>
+            <div class="bcard-body">
+              <div class="bcard-title">#${String(item.id).padStart(3,'0')} ${escapeHtml(item.title)}</div>
+              <div class="bcard-sub">${escapeHtml(item.cat)} · ${escapeHtml(item.sub || '未分類')}</div>
+            </div>
+          </div>`;
+        }).join('');
+        grid.querySelectorAll('.bthumb img').forEach(img => {
+          img.onerror = () => {
+            const card = img.closest('.bcard');
+            const id = Number(card?.dataset.id);
+            const item = MEMORIES_DATA.find(x => x.id === id);
+            const fallbacks = item ? buildFallbackQueue(item) : [];
+            const step = Number(img.dataset.fbStep || '0');
+            if (step < fallbacks.length) {
+              img.dataset.fbStep = String(step + 1);
+              img.src = fallbacks[step];
+              return;
+            }
+            const holder = img.parentNode;
+            img.remove();
+            if (holder) holder.textContent = `找不到縮圖：${item?.media || item?.title || ''}`;
+          };
+        });
+        grid.querySelectorAll('.bcard').forEach(el => {
+          el.onclick = () => open3DBook(Number(el.dataset.id));
+        });
+      }
+    }
+
+    let latestUnmatched = [];
+    function openAuditModal() {
+      latestUnmatched = imageMap.size ? MEMORIES_DATA.filter(item => !matchedIds.has(item.id)) : [...MEMORIES_DATA];
+      document.getElementById('auditSummary').textContent = imageMap.size
+        ? `未配對清單：${latestUnmatched.length} / ${MEMORIES_DATA.length} 筆（已配對 ${matchedIds.size} 筆）`
+        : `尚未連結本機資料夾（目前以 ./images/ 備援，共 ${MEMORIES_DATA.length} 筆）`;
+      const listEl = document.getElementById('auditList');
+      listEl.innerHTML = !latestUnmatched.length
+        ? '<div style="padding:16px;text-align:center;color:#284b3c;font-weight:700">太棒了！449 筆全部配對完成！</div>'
+        : latestUnmatched.map(item => `
+            <div class="audit-row">
+              <span><strong>#${String(item.id).padStart(3,'0')}</strong> ${escapeHtml(item.title)} <small style="color:var(--muted)">(${escapeHtml(item.cat)})</small></span>
+              <code style="color:#a8422d">${escapeHtml(item.media || '無檔名')}</code>
+            </div>
+          `).join('');
+      document.getElementById('auditModal').classList.add('open');
+    }
+    document.getElementById('auditBtn').onclick = openAuditModal;
+    document.getElementById('closeAuditBtn').onclick = () => document.getElementById('auditModal').classList.remove('open');
+    document.getElementById('copyAuditBtn').onclick = async () => {
+      const text = latestUnmatched.map(x => `#${String(x.id).padStart(3,'0')} ${x.title} -> ${x.media}`).join('\n');
+      try { await navigator.clipboard.writeText(text); showToast('已複製未配對清單'); }
+      catch (_) { showToast('無法自動複製，請手動選取清單'); }
+    };
+
+    let rotX = -10, rotY = -26, dragging = false, startX = 0, startY = 0;
+    const book3dObj = document.getElementById('book3dObj');
+    function apply3D() { book3dObj.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`; }
+    const scene3d = document.getElementById('scene3d');
+    scene3d.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      book3dObj.classList.add('dragging');
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      rotY += (e.clientX - startX) * 0.65;
+      rotX = Math.max(-55, Math.min(55, rotX - (e.clientY - startY) * 0.45));
+      startX = e.clientX;
+      startY = e.clientY;
+      apply3D();
+    });
+    window.addEventListener('pointerup', () => {
+      dragging = false;
+      book3dObj.classList.remove('dragging');
+    });
+    document.querySelectorAll('[data-angle]').forEach(btn => {
+      btn.onclick = () => {
+        const mode = btn.dataset.angle;
+        if (mode === 'front') { rotX = -6; rotY = -18; }
+        else if (mode === 'spine') { rotX = -6; rotY = 82; }
+        else if (mode === 'back') { rotX = -6; rotY = 180; }
+        else if (mode === 'tilt') { rotX = -32; rotY = -36; }
+        apply3D();
+      };
+    });
+
+    function open3DBook(id) {
+      activeBookId = id;
+      const item = MEMORIES_DATA.find(x => x.id === id);
+      if (!item) return;
+      const color = getBookColor(item);
+      document.getElementById('b3Front').style.background = color;
+      document.getElementById('b3Back').style.background = color;
+      document.getElementById('b3Spine').style.background = color;
+      document.getElementById('b3Front').innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:11px;opacity:0.85">
+          <span>VOL.${String(item.id).padStart(3,'0')}</span>
+          <span>${escapeHtml(item.cat)}</span>
+        </div>
+        <div style="font-size:22px;font-weight:900;line-height:1.3;word-break:break-word">${escapeHtml(item.title)}</div>
+        <div style="font-size:11px;opacity:0.8">${escapeHtml(item.sub || 'TT 童年回憶收藏')}</div>
+      `;
+      document.getElementById('b3Back').innerHTML = `
+        <div style="font-size:12px;opacity:0.8">回憶</div>
+        <div style="font-size:14px">這是 TT 的書櫃第 #${String(item.id).padStart(3,'0')} 冊</div>
+        <div style="font-size:11px;opacity:0.7">點擊下方「翻開書本閱讀」查看圖片與筆記</div>
+      `;
+      document.getElementById('b3Spine').textContent = item.title;
+      rotX = -10; rotY = -26; apply3D();
+      document.getElementById('book3dModal').classList.add('open');
+    }
+    document.getElementById('reset3dBtn').onclick = () => { rotX = -10; rotY = -26; apply3D(); };
+    document.getElementById('close3dBtn').onclick = () => document.getElementById('book3dModal').classList.remove('open');
+    document.getElementById('openReaderBtn').onclick = () => {
+      document.getElementById('book3dModal').classList.remove('open');
+      openReader(activeBookId);
+    };
+
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const savedTheme = localStorage.getItem('tt_theme_mode') || 'warm';
+    function applyTheme(mode) {
+      const isNoir = mode === 'noir';
+      document.body.classList.toggle('theme-noir', isNoir);
+      themeBtn.textContent = isNoir ? '🎨 風格：深夜黑金' : '🎨 風格：日系雜誌';
+      localStorage.setItem('tt_theme_mode', mode);
+    }
+    applyTheme(savedTheme);
+    themeBtn.onclick = () => applyTheme(document.body.classList.contains('theme-noir') ? 'warm' : 'noir');
+
+    function openReader(id) {
+      activeBookId = id;
+      spreadIndex = 0;
+      document.getElementById('readerModal').classList.add('open');
+      renderSpread();
+    }
+    function renderSpread() {
+      const item = MEMORIES_DATA.find(x => x.id === activeBookId);
+      if (!item) return;
+      document.getElementById('rCat').textContent = item.cat;
+      document.getElementById('rId').textContent = `#${String(item.id).padStart(3,'0')}`;
+      document.getElementById('rTitle').textContent = item.title;
+      const noteKey = `tt_note_mem-${item.id}`;
+      const savedNote = localStorage.getItem(noteKey) || '';
+      const imgUrl = getImageUrl(item);
+      const sameCat = MEMORIES_DATA.filter(x => x.cat === item.cat && x.id !== item.id);
+      const rec = sameCat.length ? sameCat[item.id % sameCat.length] : null;
+      const box = document.getElementById('spreadBox');
+
+      if (spreadIndex === 0) {
+        box.innerHTML = `
+          <section class="page">
+            <div class="page-head"><span>第 1 頁 · 書封圖片</span><span>VOL.${String(item.id).padStart(3,'0')}</span></div>
+            <div class="cover-box"><img id="readerCoverImg" src="${imgUrl}" alt="${escapeHtml(item.title)}" /></div>
+            <div class="page-foot"><span>${escapeHtml(item.sub || item.cat)}</span><span>P.01</span></div>
+          </section>
+          <section class="page">
+            <div class="page-head"><span>第 2 頁 · 回憶介紹</span><button class="btn" id="inlineNext" style="padding:3px 10px;font-size:12px">翻下一頁 →</button></div>
+            <div>
+              <h2 style="margin-top:8px">這段童年記憶的故事</h2>
+              <p>《${escapeHtml(item.title)}》收錄於「${escapeHtml(item.sub || item.cat)}」篇章。</p>
+              <div class="info-box">
+                <div><strong>主分類：</strong>${escapeHtml(item.cat)}</div>
+                <div><strong>子標籤：</strong>${escapeHtml(item.sub || '未填寫')}</div>
+                <div><strong>媒體檔名：</strong>${escapeHtml(item.media || '無')}</div>
+              </div>
+            </div>
+            <div class="page-foot"><span>回憶</span><span>P.02</span></div>
+          </section>
+        `;
+        const coverImg = document.getElementById('readerCoverImg');
+        coverImg.onerror = () => {
+          const fallbacks = buildFallbackQueue(item);
+          const step = Number(coverImg.dataset.fbStep || '0');
+          if (step < fallbacks.length) {
+            coverImg.dataset.fbStep = String(step + 1);
+            coverImg.src = fallbacks[step];
+            return;
+          }
+          const sub = (item.sub || '').trim();
+          const holder = coverImg.parentNode;
+          coverImg.remove();
+          if (holder) {
+            holder.innerHTML = `<div style="padding:20px;color:var(--muted);text-align:center">尚未載入對應圖片<br><small>請確認 GitHub ${escapeHtml(sub)} 資料夾、點上方「連結本機圖片資料夾」或放於 ./images/${escapeHtml(item.media || item.title)}</small></div>`;
+          }
+        };
+        document.getElementById('inlineNext').onclick = () => turnSpread(1);
+      } else {
+        box.innerHTML = `
+          <section class="page">
+            <div class="page-head"><span>第 3 頁 · 回憶筆記與連結</span><span>NOTEBOOK</span></div>
+            <div>
+              <label for="noteArea"><strong>寫下你對「${escapeHtml(item.title)}」的回憶補充：</strong></label>
+              <textarea id="noteArea" class="note-area"></textarea>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap">
+                <button class="btn primary" id="saveNoteBtn">儲存這頁筆記</button>
+                <button class="btn" id="exportSingleNoteBtn">匯出這本筆記 (.md)</button>
+              </div>
+              <div style="margin-top:14px;font-size:13px;word-break:break-all">
+                <strong>原始連結：</strong><br>
+                ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a>` : '無連結'}
+              </div>
+            </div>
+            <div class="page-foot"><span>珍藏書籤</span><span>P.03</span></div>
+          </section>
+          <section class="page">
+            <div class="page-head"><span>第 4 頁 · 同類書冊推薦</span><span>COLOPHON</span></div>
+            <div>
+              <blockquote style="font-style:italic;margin:0 0 14px">“Turn the page slowly, and let old memories breathe again.”</blockquote>
+              ${rec ? `<div class="info-box">
+                <div style="font-size:12px;color:var(--muted)">同類書冊推薦（${escapeHtml(rec.cat)}）</div>
+                <div style="font-size:17px;font-weight:700;margin:6px 0 10px">${escapeHtml(rec.title)}</div>
+                <button class="btn primary" id="openRecBtn">翻開《${escapeHtml(rec.title)}》 →</button>
+              </div>` : ''}
+            </div>
+            <div class="page-foot"><span>#回憶</span><span>P.04</span></div>
+          </section>
+        `;
+        const noteAreaEl = document.getElementById('noteArea');
+        if (noteAreaEl) noteAreaEl.value = savedNote;
+        document.getElementById('saveNoteBtn').onclick = () => {
+          localStorage.setItem(noteKey, document.getElementById('noteArea').value);
+          showToast('已儲存這頁筆記');
+        };
+        document.getElementById('exportSingleNoteBtn').onclick = () => {
+          const text = document.getElementById('noteArea').value;
+          downloadTextFile(`回憶筆記_${String(item.id).padStart(3,'0')}_${item.title}.md`,
+            `# #${String(item.id).padStart(3,'0')} ${item.title}\n- 分類：${item.cat}\n- 子標籤：${item.sub || '無'}\n- 連結：${item.url || '無'}\n\n${text || '（尚無筆記）'}\n`);
+          showToast('已匯出單本筆記');
+        };
+        const recBtn = document.getElementById('openRecBtn');
+        if (recBtn) recBtn.onclick = () => openReader(rec.id);
+      }
+      document.getElementById('spreadIndicator').textContent = spreadIndex === 0 ? '書頁 1-2 / 4' : '書頁 3-4 / 4';
+      document.getElementById('prevSpreadBtn').disabled = spreadIndex === 0;
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById('exportNotesBtn').onclick = () => {
+      const lines = ['# TT 的書櫃房間 — 全部回憶筆記', ''];
+      let count = 0;
+      for (const item of MEMORIES_DATA) {
+        const note = (localStorage.getItem(`tt_note_mem-${item.id}`) || '').trim();
+        if (!note) continue;
+        count++;
+        lines.push(`## #${String(item.id).padStart(3,'0')} ${item.title}（${item.cat} / ${item.sub || '無'}）`, note, '');
+      }
+      if (!count) { showToast('目前還沒有任何已儲存的書頁筆記'); return; }
+      downloadTextFile('TT_回憶筆記總匯.md', lines.join('\n'));
+      showToast(`已匯出 ${count} 本筆記`);
+    };
+
+    function turnSpread(delta) {
+      const next = spreadIndex + delta;
+      if (next < 0 || next > 1) return;
+      spreadIndex = next;
+      renderSpread();
+    }
+    document.getElementById('closeReaderBtn').onclick = () => document.getElementById('readerModal').classList.remove('open');
+    document.getElementById('prevSpreadBtn').onclick = () => turnSpread(-1);
+    document.getElementById('nextSpreadBtn').onclick = () => spreadIndex === 0 ? turnSpread(1) : document.getElementById('readerModal').classList.remove('open');
+
+    function toggleLamp() {
+      lightsOn = !lightsOn;
+      document.getElementById('roomStage').classList.toggle('lights-off', !lightsOn);
+      document.getElementById('lampShadeSvg').setAttribute('fill', lightsOn ? '#ffe184' : '#5e5645');
+      document.getElementById('topLampBtn').textContent = lightsOn ? '💡 檯燈：開' : '🌙 檯燈：關';
+    }
+    document.getElementById('lampProp').onclick = toggleLamp;
+    document.getElementById('topLampBtn').onclick = toggleLamp;
+
+    document.getElementById('gramoProp').onclick = () => document.getElementById('gramoModal').classList.add('open');
+    document.getElementById('topMusicBtn').onclick = () => document.getElementById('gramoModal').classList.add('open');
+    document.getElementById('closeGramoBtn').onclick = () => document.getElementById('gramoModal').classList.remove('open');
+    document.getElementById('playToggleBtn').onclick = () => document.getElementById('vinylDisc').classList.toggle('paused');
+    document.getElementById('openSleeveBtn').onclick = () => document.getElementById('sleevePanel').classList.toggle('open');
+
+    function extractYtId(url) {
+      if (!url) return '';
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      if (m) return m[1];
+      return /^[a-zA-Z0-9_-]{11}$/.test(url.trim()) ? url.trim() : '';
+    }
+    document.getElementById('toggleYtEmbedBtn').onclick = () => {
+      const wrap = document.getElementById('ytEmbedWrap');
+      const btn = document.getElementById('toggleYtEmbedBtn');
+      if (!wrap || !btn) return;
+      const isOpen = wrap.style.display !== 'none';
+      wrap.style.display = isOpen ? 'none' : 'block';
+      btn.textContent = isOpen ? '展開內嵌框' : '收合內嵌框';
+    };
+    document.getElementById('loadYtBtn').onclick = () => {
+      const id = extractYtId(document.getElementById('customYtInput').value.trim());
+      if (!id) { showToast('請貼上正確的 YouTube 連結或 11 碼影片 ID'); return; }
+      const ytWrap = document.getElementById('ytEmbedWrap');
+      if (ytWrap) ytWrap.style.display = 'block';
+      const tBtn = document.getElementById('toggleYtEmbedBtn');
+      if (tBtn) tBtn.textContent = '收合內嵌框';
+      document.getElementById('ytIframe').src = `https://www.youtube.com/embed/${id}?rel=0`;
+      document.getElementById('ytExternalLink').href = `https://youtu.be/${id}`;
+      document.getElementById('trackTitle').textContent = `自訂唱片（${id}）`;
+      document.getElementById('vinylDisc').classList.remove('paused');
+      showToast('已更換 YouTube 唱片');
+    };
+
+    const mp3Tracks = [];
+    let mp3Index = -1;
+    const mp3Audio = document.getElementById('mp3Audio');
+    const mp3Seek = document.getElementById('mp3Seek');
+    const mp3PlayBtn = document.getElementById('mp3PlayBtn');
+    const vinylDisc = document.getElementById('vinylDisc');
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00';
+      return `${String(Math.floor(sec / 60)).padStart(2,'0')}:${String(Math.floor(sec % 60)).padStart(2,'0')}`;
+    }
+    function renderMp3Playlist() {
+      const box = document.getElementById('mp3Playlist');
+      if (!mp3Tracks.length) { box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:4px">點右上角「+ 加入 MP3 / 音檔」可建立離線歌單。</div>'; return; }
+      box.innerHTML = mp3Tracks.map((t, i) => `<div class="track-item ${i === mp3Index ? 'active' : ''}" data-idx="${i}"><span>${i + 1}. ${escapeHtml(t.name)}</span><span>${i === mp3Index && !mp3Audio.paused ? '🔊' : '♪'}</span></div>`).join('');
+      box.querySelectorAll('.track-item').forEach(el => { el.onclick = () => playMp3At(Number(el.dataset.idx)); });
+    }
+    function playMp3At(idx) {
+      if (!mp3Tracks.length) return;
+      mp3Index = ((idx % mp3Tracks.length) + mp3Tracks.length) % mp3Tracks.length;
+      mp3Audio.src = mp3Tracks[mp3Index].url;
+      document.getElementById('mp3CurrentName').textContent = mp3Tracks[mp3Index].name;
+      mp3Audio.play().then(() => { mp3PlayBtn.textContent = '⏸ 暫停'; vinylDisc.classList.remove('paused'); renderMp3Playlist(); }).catch(() => showToast('無法播放此音檔'));
+    }
+    document.getElementById('mp3UploadInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      for (const f of files) mp3Tracks.push({ name: f.name, url: URL.createObjectURL(f) });
+      renderMp3Playlist();
+      if (mp3Index === -1) playMp3At(0);
+      showToast(`已加入 ${files.length} 首音檔`);
+    });
+    mp3PlayBtn.onclick = () => {
+      if (!mp3Tracks.length) { showToast('請先加入 MP3 / 音檔'); return; }
+      if (mp3Audio.paused) { if (!mp3Audio.src) playMp3At(0); else { mp3Audio.play(); mp3PlayBtn.textContent = '⏸ 暫停'; vinylDisc.classList.remove('paused'); } }
+      else { mp3Audio.pause(); mp3PlayBtn.textContent = '▶ 播放'; vinylDisc.classList.add('paused'); }
+      renderMp3Playlist();
+    };
+    document.getElementById('mp3NextBtn').onclick = () => playMp3At(mp3Index + 1);
+    mp3Audio.addEventListener('timeupdate', () => {
+      if (!mp3Audio.duration) return;
+      mp3Seek.value = String((mp3Audio.currentTime / mp3Audio.duration) * 100);
+      document.getElementById('mp3TimeCurrent').textContent = fmtTime(mp3Audio.currentTime);
+      document.getElementById('mp3TimeTotal').textContent = fmtTime(mp3Audio.duration);
+    });
+    mp3Seek.addEventListener('input', () => { if (mp3Audio.duration) mp3Audio.currentTime = (Number(mp3Seek.value) / 100) * mp3Audio.duration; });
+    mp3Audio.addEventListener('ended', () => playMp3At(mp3Index + 1));
+    renderMp3Playlist();
+
+    // 分頁切換：回憶的書櫃 / 新手教學
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const roomSec = document.getElementById('roomSection');
+    const heroSec = document.querySelector('.hero-banner');
+    const tutorialSec = document.getElementById('tutorialSection');
+    function switchTab(tab) {
+      const isGuide = tab === 'guide';
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (roomSec) roomSec.style.display = isGuide ? 'none' : '';
+      if (heroSec) heroSec.style.display = isGuide ? 'none' : '';
+      if (tutorialSec) tutorialSec.style.display = isGuide ? '' : 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('backToRoomBtn').addEventListener('click', () => switchTab('room'));
+
+    // TT 角色可拖曳 + 閒置自動走來走去
+    const tvLines = ['SUP!', 'EZ~', '今天想翻哪一本？', '這間高樓風景不錯吧！', '可以拉我到別的地方喔！'];
+    let lineIdx = 0;
+    const tvChar = document.getElementById('tvChar');
+    const tvBubble = document.getElementById('tvBubble');
+    const CHAR_POS_KEY = 'tt_char_pos_v1';
+    let charOffsetX = 0, charOffsetY = 0;
+    let charDragging = false, charMoved = false;
+    let charStartX = 0, charStartY = 0, charBaseX = 0, charBaseY = 0;
+    let walkDir = 1;
+    let lastInteractAt = Date.now();
+
+    tvChar.classList.add('auto-walk');
+
+    function applyCharPos(save = false) {
+      tvChar.style.transform = `translate(${charOffsetX}px, ${charOffsetY}px)`;
+      if (save) {
+        try { localStorage.setItem(CHAR_POS_KEY, JSON.stringify({ x: charOffsetX, y: charOffsetY })); } catch (_) {}
+      }
+    }
+    try {
+      const savedPos = JSON.parse(localStorage.getItem(CHAR_POS_KEY) || 'null');
+      if (savedPos && Number.isFinite(savedPos.x) && Number.isFinite(savedPos.y)) {
+        charOffsetX = savedPos.x;
+        charOffsetY = savedPos.y;
+        applyCharPos(false);
+      }
+    } catch (_) {}
+
+    tvChar.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      lastInteractAt = Date.now();
+      charDragging = true;
+      charMoved = false;
+      charStartX = e.clientX;
+      charStartY = e.clientY;
+      charBaseX = charOffsetX;
+      charBaseY = charOffsetY;
+      tvChar.classList.remove('auto-walk');
+      tvChar.classList.add('dragging');
+      tvChar.setPointerCapture?.(e.pointerId);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!charDragging) return;
+      lastInteractAt = Date.now();
+      const dx = e.clientX - charStartX;
+      const dy = e.clientY - charStartY;
+      if (Math.hypot(dx, dy) > 5) charMoved = true;
+      const stageRect = document.getElementById('roomStage').getBoundingClientRect();
+      charOffsetX = Math.max(-140, Math.min(stageRect.width - 140, charBaseX + dx));
+      charOffsetY = Math.max(-240, Math.min(140, charBaseY + dy));
+      applyCharPos(false);
+    });
+    window.addEventListener('pointerup', () => {
+      if (!charDragging) return;
+      charDragging = false;
+      tvChar.classList.remove('dragging');
+      tvChar.classList.add('auto-walk');
+      lastInteractAt = Date.now();
+      if (charMoved) {
+        applyCharPos(true);
+        showToast('已更新 TT 角色位置（放開後會繼續散步）');
+      } else {
+        tvBubble.textContent = tvLines[lineIdx++ % tvLines.length];
+        tvBubble.classList.add('show');
+        setTimeout(() => tvBubble.classList.remove('show'), 2600);
+      }
+    });
+    document.getElementById('resetCharPosBtn').addEventListener('click', () => {
+      charOffsetX = 0;
+      charOffsetY = 0;
+      walkDir = 1;
+      lastInteractAt = Date.now();
+      applyCharPos(true);
+      showToast('已重置 TT 角色位置');
+    });
+
+    setInterval(() => {
+      if (document.hidden || charDragging) return;
+      if (Date.now() - lastInteractAt < 8000) return;
+      const stageRect = document.getElementById('roomStage')?.getBoundingClientRect();
+      const maxX = stageRect ? Math.min(260, stageRect.width - 180) : 145;
+      const step = 42 * walkDir;
+      charOffsetX += step;
+      if (charOffsetX > maxX) { charOffsetX = maxX; walkDir = -1; }
+      if (charOffsetX < -20) { charOffsetX = -20; walkDir = 1; }
+      applyCharPos(false);
+    }, 3600);
+
+    function registerFiles(fileList) {
+      for (const oldUrl of imageMap.values()) { try { URL.revokeObjectURL(oldUrl); } catch (_) {} }
+      imageMap.clear();
+      imageAliasMap.clear();
+      for (const f of fileList) {
+        if (!f.type.startsWith('image/') && !/\.(png|jpe?g|webp|gif)$/i.test(f.name)) continue;
+        const url = URL.createObjectURL(f);
+        const key = normalizeKey(f.name);
+        if (key && !imageMap.has(key)) imageMap.set(key, url);
+        for (const v of buildKeyVariants(f.name)) {
+          if (!imageAliasMap.has(v)) imageAliasMap.set(v, url);
+        }
+      }
+      recomputeMatches();
+      document.getElementById('matchStatus').textContent = `已連結本機圖片（比對 ${matchedIds.size} / ${MEMORIES_DATA.length} 筆）`;
+      renderLibrary();
+      showToast(`比對完成：${matchedIds.size} / ${MEMORIES_DATA.length} 筆`);
+    }
+    document.getElementById('pickDirBtn').onclick = () => document.getElementById('fallbackDirInput').click();
+    document.getElementById('fallbackDirInput').onchange = (e) => registerFiles(e.target.files);
+
+    // Wheel
+    const WHEEL_COLORS = ['#284b3c','#7c3f2a','#2f4563','#5b3f66','#6b5a24','#3b5249','#8c4a27','#354f6b'];
+    let wheelItems = [], wheelAngle = 0, wheelSpinning = false, wonBookItem = null;
+    function prepareWheelItems() {
+      if (wheelSpinning) return;
+      const source = filteredBooks();
+      wheelItems = [...source].sort(() => Math.random() - 0.5).slice(0, 12);
+      wonBookItem = null;
+      document.getElementById('ttWheelResult').textContent = '';
+      document.getElementById('ttWheelOpenBookBtn').style.display = 'none';
+      document.getElementById('ttWheelStatus').textContent = source.length ? `從目前列表 (${source.length} 本) 精選 ${wheelItems.length} 本` : '目前篩選沒有書本可抽';
+      drawTtWheel();
+    }
+    function drawTtWheel() {
+      const canvas = document.getElementById('ttWheelCanvas');
+      if (!canvas || !wheelItems.length) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
+      const arc = (Math.PI * 2) / wheelItems.length;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < wheelItems.length; i++) {
+        const start = wheelAngle + i * arc;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, start + arc); ctx.closePath();
+        ctx.fillStyle = getBookColor(wheelItems[i]) || WHEEL_COLORS[i % WHEEL_COLORS.length];
+        ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#181410'; ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2);
+        ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f5ede0';
+        ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+        let label = String(wheelItems[i].title || '');
+        if (label.length > 8) label = label.slice(0, 7) + '…';
+        ctx.fillText(label, r - 22, 0); ctx.restore();
+      }
+    }
+    function openRandomBook() {
+      if (!filteredBooks().length) { showToast('目前篩選條件下沒有書本可以抽喔！'); return; }
+      prepareWheelItems();
+      document.getElementById('ttWheelModal').classList.add('open');
+    }
+    function closeWheelModal() { if (!wheelSpinning) document.getElementById('ttWheelModal').classList.remove('open'); }
+    function spinTtWheel() {
+      if (wheelSpinning || !wheelItems.length) return;
+      wheelSpinning = true; wonBookItem = null;
+      const spinBtn = document.getElementById('ttWheelSpinBtn');
+      const reshuffleBtn = document.getElementById('ttWheelReshuffleBtn');
+      const openBtn = document.getElementById('ttWheelOpenBookBtn');
+      const resEl = document.getElementById('ttWheelResult');
+      spinBtn.disabled = true; reshuffleBtn.disabled = true; openBtn.style.display = 'none';
+      resEl.textContent = '旋轉中...';
+      const duration = 3600;
+      const totalDelta = (5 + Math.random() * 3) * Math.PI * 2 + Math.random() * Math.PI * 2;
+      const startAngle = wheelAngle, startTime = performance.now();
+      function frame(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        wheelAngle = startAngle + totalDelta * (1 - Math.pow(1 - p, 3));
+        drawTtWheel();
+        if (p < 1) requestAnimationFrame(frame);
+        else {
+          const arc = (Math.PI * 2) / wheelItems.length;
+          const norm = ((Math.PI * 2) - (wheelAngle % (Math.PI * 2))) % (Math.PI * 2);
+          wonBookItem = wheelItems[Math.floor(norm / arc) % wheelItems.length];
+          resEl.textContent = `抽中：《${wonBookItem.title}》`;
+          openBtn.style.display = 'inline-flex';
+          spinBtn.disabled = false; reshuffleBtn.disabled = false; wheelSpinning = false;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    document.getElementById('closeWheelBtn').onclick = closeWheelModal;
+    document.getElementById('ttWheelSpinBtn').onclick = spinTtWheel;
+    document.getElementById('ttWheelReshuffleBtn').onclick = prepareWheelItems;
+    document.getElementById('ttWheelOpenBookBtn').onclick = () => {
+      if (!wonBookItem) return;
+      const id = wonBookItem.id;
+      closeWheelModal();
+      open3DBook(id);
+    };
+    document.getElementById('randomBtn').onclick = openRandomBook;
+    document.getElementById('globeProp').onclick = openRandomBook;
+    document.getElementById('rRandomBtn').onclick = () => { document.getElementById('readerModal').classList.remove('open'); openRandomBook(); };
+    document.getElementById('searchInput').oninput = (e) => { currentQuery = e.target.value; renderLibrary(); };
+    document.getElementById('subFilter').onchange = (e) => { currentSub = e.target.value; renderLibrary(); };
+    document.querySelectorAll('#viewSeg button').forEach(btn => {
+      btn.onclick = () => {
+        currentView = btn.dataset.view;
+        document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('active', b === btn));
+        renderLibrary();
+      };
+    });
+    document.getElementById('deskProp').onclick = () => {
+      currentView = currentView === 'shelf' ? 'grid' : 'shelf';
+      document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('active', b.dataset.view === currentView));
+      renderLibrary();
+    };
+
+    // SFX + Day/Night Skyline + White Chat Bubbles
+    let muted = false, isDay = false, audioCtx = null;
+    function drawWindowScene() {
+      const canvas = document.getElementById('windowSceneCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      if (isDay) {
+        sky.addColorStop(0, '#56b1ff'); sky.addColorStop(0.62, '#a7dcff'); sky.addColorStop(1, '#fff3cf');
+      } else {
+        sky.addColorStop(0, '#12172b'); sky.addColorStop(0.55, '#332b4f'); sky.addColorStop(1, '#8c565c');
+      }
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+      if (isDay) {
+        ctx.fillStyle = '#ffe066'; ctx.beginPath(); ctx.arc(w - 110, 38, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        [180, 520, 820].forEach((x, i) => { const y = 28 + (i % 2) * 12; ctx.fillRect(x, y, 64, 12); ctx.fillRect(x + 14, y - 8, 34, 9); });
+      } else {
+        ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(w - 110, 38, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        for (let i = 0; i < 28; i++) ctx.fillRect((i * 97) % (w - 30) + 15, (i * 37) % 52 + 8, 2, 2);
+      }
+      const towers = [
+        { x: 50, w: 72, h: 110 }, { x: 165, w: 58, h: 82 }, { x: 270, w: 90, h: 132 },
+        { x: 405, w: 68, h: 96 }, { x: 530, w: 104, h: 122 }, { x: 685, w: 62, h: 88 },
+        { x: 795, w: 84, h: 118 }, { x: 930, w: 78, h: 94 }
+      ];
+      towers.forEach((t, ti) => {
+        const top = h - t.h;
+        ctx.fillStyle = isDay ? '#6d8299' : '#141726';
+        ctx.fillRect(t.x, top, t.w, t.h);
+        for (let ry = top + 10; ry < h - 14; ry += 14) {
+          for (let rx = t.x + 10; rx < t.x + t.w - 12; rx += 16) {
+            const lit = ((rx + ry + ti * 7) % 3) !== 0;
+            ctx.fillStyle = isDay ? (lit ? 'rgba(220,245,255,0.75)' : '#4d5f73') : (lit ? '#ffd670' : '#23283d');
+            ctx.fillRect(rx, ry, 7, 7);
+          }
+        }
+      });
+    }
+    function unlockAudio() {
+      if (muted) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playTone(freq, duration = 0.14, type = 'triangle', gainVal = 0.25, delay = 0) {
+      const ctx = unlockAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + duration + 0.03);
+    }
+    const RoomSFX = {
+      click() { playTone(680, 0.09, 'sine', 0.22); },
+      pickBook() { playTone(440, 0.1, 'triangle', 0.24, 0); playTone(660, 0.12, 'triangle', 0.24, 0.07); },
+      pageFlip() { playTone(360, 0.08, 'sine', 0.2, 0); playTone(540, 0.08, 'sine', 0.18, 0.06); },
+      spinTick() { [0, 0.09, 0.19, 0.31, 0.45, 0.62, 0.82].forEach((d, i) => playTone(820 - i * 40, 0.07, 'square', 0.12, d)); },
+      win() { playTone(523.25, 0.15, 'triangle', 0.25, 0); playTone(659.25, 0.15, 'triangle', 0.25, 0.12); playTone(783.99, 0.26, 'triangle', 0.28, 0.24); }
+    };
+    let bubbleTimer = null;
+    function showBubble(text, x, y) {
+      const el = document.getElementById('roomBubblePopup');
+      if (!el) return;
+      el.textContent = text;
+      el.style.left = `${Math.max(130, Math.min(window.innerWidth - 130, x))}px`;
+      el.style.top = `${Math.max(76, Math.min(window.innerHeight - 30, y))}px`;
+      el.style.opacity = '1';
+      el.style.transform = 'translate(-50%, calc(-100% - 14px)) scale(1)';
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translate(-50%, calc(-100% - 14px)) scale(0.95)'; }, 2800);
+    }
+    function updateDayNightBtn() {
+      const btn = document.getElementById('roomDayNightBtn');
+      if (btn) btn.textContent = isDay ? '☀️ 白天場景' : '🌙 黑夜場景';
+    }
+    function toggleDayNight(x, y) {
+      isDay = !isDay; drawWindowScene(); updateDayNightBtn(); RoomSFX.click();
+      showBubble(isDay ? '外面變成白天了！' : '外面變成黑夜了！', x ?? window.innerWidth * 0.5, y ?? 140);
+    }
+    document.getElementById('roomDayNightBtn').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); toggleDayNight(r.left + r.width / 2, r.top); };
+    document.getElementById('roomTestSfxBtn').onclick = (e) => {
+      muted = false; document.getElementById('roomMuteBtn').textContent = '🔊 音效開'; RoomSFX.win();
+      const r = e.currentTarget.getBoundingClientRect();
+      showBubble('音效測試成功！抽獎、拿書、翻書都會有聲音。', r.left + r.width / 2, r.top);
+    };
+    document.getElementById('roomMuteBtn').onclick = (e) => {
+      muted = !muted; e.currentTarget.textContent = muted ? '🔇 已靜音' : '🔊 音效開';
+      if (!muted) RoomSFX.click();
+    };
+    const ITEM_BUBBLES = [
+      { keys: ['花瓶'], text: '花瓶：插著不會凋謝的回憶～' },
+      { keys: ['盆栽'], text: '盆栽：小小綠意，陪你一起寫報告！' },
+      { keys: ['沙發', '紅沙發'], text: '沙發：抱著書本窩進去最舒服了。' },
+      { keys: ['下午茶'], text: '下午茶：喝口茶休息一下再繼續！' }
+    ];
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#roomSfxControls')) return;
+      if (e.target.closest('#panoramicWindow')) { toggleDayNight(e.clientX, e.clientY); return; }
+      if (e.target.closest('#ttWheelSpinBtn')) { RoomSFX.spinTick(); setTimeout(() => RoomSFX.win(), 3500); return; }
+      if (e.target.closest('#ttWheelOpenBookBtn, .spine, #readerModal')) {
+        if (e.target.closest('#readerModal')) RoomSFX.pageFlip(); else RoomSFX.pickBook();
+        return;
+      }
+      const prop = e.target.closest('#vaseLeftProp, #vaseRightProp, #plantProp, #sofaProp, #teaProp');
+      if (prop) {
+        const raw = `${prop.dataset?.item || ''} ${prop.textContent || ''}`;
+        const hit = ITEM_BUBBLES.find(b => b.keys.some(k => raw.includes(k)));
+        if (hit) { RoomSFX.click(); showBubble(hit.text, e.clientX, e.clientY); }
+      }
+    }, true);
+
+    populateSubFilter();
+    renderFilters();
+    renderLibrary();
+    drawWindowScene();
+    updateDayNightBtn();
+  </script>
+</body>
+</html>
